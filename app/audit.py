@@ -2,6 +2,7 @@
 
 각 행은 앞 행의 해시를 물고 있어, 중간 행을 고치거나 지우면 verify()에서 드러난다.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -30,8 +31,19 @@ CREATE TABLE IF NOT EXISTS audit (
     hash TEXT NOT NULL
 )
 """
-_FIELDS = ("ts", "request_id", "client", "model", "decision", "score", "detail",
-           "masked_prompt", "masked_response", "guard_ms", "upstream_ms")
+_FIELDS = (
+    "ts",
+    "request_id",
+    "client",
+    "model",
+    "decision",
+    "score",
+    "detail",
+    "masked_prompt",
+    "masked_response",
+    "guard_ms",
+    "upstream_ms",
+)
 GENESIS = "0" * 64
 
 
