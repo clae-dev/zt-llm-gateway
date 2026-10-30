@@ -11,7 +11,11 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-from app.scenarios import SCENARIO_DIR, Scenario, load_scenarios  # noqa: F401 - 측정 도구가 여기서 가져다 쓴다
+from app.scenarios import (  # noqa: F401 - 측정 도구가 여기서 가져다 쓴다
+    SCENARIO_DIR,
+    Scenario,
+    load_scenarios,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_XLSX = Path.home() / "OneDrive - 한양사이버대학교" / "바탕 화면" / "01_창업·공모전" / "캠퍼스랩" / "06_평가셋" / "평가셋_작성양식.xlsx"
