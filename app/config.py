@@ -44,7 +44,7 @@ class Settings:
     audit_db: Path = field(default_factory=lambda: ROOT / "data" / "audit.db")
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         env = os.environ
         return cls(
             upstream_base_url=env.get("UPSTREAM_BASE_URL", "").rstrip("/"),
