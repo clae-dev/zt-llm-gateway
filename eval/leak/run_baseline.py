@@ -19,7 +19,6 @@ import os
 import statistics
 import sys
 import time
-from collections import defaultdict
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
