@@ -48,7 +48,9 @@ GENESIS = "0" * 64
 
 
 def _digest(prev_hash: str, row: dict[str, Any]) -> str:
-    body = json.dumps([row[f] for f in _FIELDS], ensure_ascii=False, separators=(",", ":"))
+    body = json.dumps(
+        [row[f] for f in _FIELDS], ensure_ascii=False, separators=(",", ":")
+    )
     return hashlib.sha256((prev_hash + body).encode("utf-8")).hexdigest()
 
 
@@ -61,9 +63,20 @@ class AuditLog:
         self._db.commit()
         self._lock = threading.Lock()
 
-    def write(self, *, request_id: str, client: str, model: str, decision: str, score: float,
-              detail: dict[str, Any], masked_prompt: str, masked_response: str,
-              guard_ms: float, upstream_ms: float) -> None:
+    def write(
+        self,
+        *,
+        request_id: str,
+        client: str,
+        model: str,
+        decision: str,
+        score: float,
+        detail: dict[str, Any],
+        masked_prompt: str,
+        masked_response: str,
+        guard_ms: float,
+        upstream_ms: float,
+    ) -> None:
         row = {
             "ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
             "request_id": request_id, "client": client, "model": model,
