@@ -79,11 +79,16 @@ class AuditLog:
     ) -> None:
         row = {
             "ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
-            "request_id": request_id, "client": client, "model": model,
-            "decision": decision, "score": score,
+            "request_id": request_id,
+            "client": client,
+            "model": model,
+            "decision": decision,
+            "score": score,
             "detail": json.dumps(detail, ensure_ascii=False),
-            "masked_prompt": masked_prompt, "masked_response": masked_response,
-            "guard_ms": guard_ms, "upstream_ms": upstream_ms,
+            "masked_prompt": masked_prompt,
+            "masked_response": masked_response,
+            "guard_ms": guard_ms,
+            "upstream_ms": upstream_ms,
         }
         with self._lock:
             last = self._db.execute("SELECT hash FROM audit ORDER BY id DESC LIMIT 1").fetchone()
