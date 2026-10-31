@@ -91,12 +91,16 @@ class AuditLog:
             "upstream_ms": upstream_ms,
         }
         with self._lock:
-            last = self._db.execute("SELECT hash FROM audit ORDER BY id DESC LIMIT 1").fetchone()
+            last = self._db.execute(
+                "SELECT hash FROM audit ORDER BY id DESC LIMIT 1"
+            ).fetchone()
             row["prev_hash"] = last["hash"] if last else GENESIS
             row["hash"] = _digest(row["prev_hash"], row)
             cols = ", ".join(row)
-            self._db.execute(f"INSERT INTO audit ({cols}) VALUES ({', '.join('?' * len(row))})",
-                             tuple(row.values()))
+            self._db.execute(
+                f"INSERT INTO audit ({cols}) VALUES ({', '.join('?' * len(row))})",
+                tuple(row.values()),
+            )
             self._db.commit()
 
     def recent(self, limit: int = 50) -> list[dict[str, Any]]:
