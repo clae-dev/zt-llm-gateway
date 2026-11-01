@@ -1,4 +1,5 @@
 """요청 하나를 검사하는 파이프라인: 공격 탐지 -> 개인정보 마스킹 -> 판정, 그리고 응답 쪽 유출 검사."""
+
 from __future__ import annotations
 
 import copy
@@ -38,7 +39,14 @@ class Inspection:
         for h in self.hits:
             if h.id not in seen:
                 seen.add(h.id)
-                hits.append({"id": h.id, "category": h.category, "weight": h.weight, "excerpt": h.excerpt})
+                hits.append(
+                    {
+                        "id": h.id,
+                        "category": h.category,
+                        "weight": h.weight,
+                        "excerpt": h.excerpt,
+                    }
+                )
         return {
             "decision": self.decision,
             "score": self.score,
