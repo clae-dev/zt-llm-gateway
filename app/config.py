@@ -1,4 +1,5 @@
 """환경변수 기반 설정. 값이 없으면 외부 연결 없이 도는 모의(mock) 모드로 뜬다."""
+
 from __future__ import annotations
 
 import os
