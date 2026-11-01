@@ -104,12 +104,18 @@ class AuditLog:
             self._db.commit()
 
     def recent(self, limit: int = 50) -> list[dict[str, Any]]:
-        rows = self._db.execute("SELECT * FROM audit ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        rows = self._db.execute(
+            "SELECT * FROM audit ORDER BY id DESC LIMIT ?", (limit,)
+        ).fetchall()
         return [{**dict(r), "detail": json.loads(r["detail"])} for r in rows]
 
     def stats(self) -> dict[str, Any]:
-        by_decision = {r["decision"]: r["n"] for r in self._db.execute(
-            "SELECT decision, COUNT(*) AS n FROM audit GROUP BY decision")}
+        by_decision = {
+            r["decision"]: r["n"]
+            for r in self._db.execute(
+                "SELECT decision, COUNT(*) AS n FROM audit GROUP BY decision"
+            )
+        }
         avg = self._db.execute("SELECT AVG(guard_ms) AS g FROM audit").fetchone()["g"]
         return {
             "total": sum(by_decision.values()),
