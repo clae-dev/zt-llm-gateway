@@ -295,7 +295,9 @@ class HFClassifier:
         self._attack_index = named[0] if named else max(labels)
 
     def classify(self, text: str) -> tuple[float, str]:
-        enc = self._tok(text, truncation=True, max_length=512, return_tensors="pt").to(self._device)
+        enc = self._tok(text, truncation=True, max_length=512, return_tensors="pt").to(
+            self._device
+        )
         with self._torch.no_grad():
             probs = self._model(**enc).logits.softmax(-1)[0]
         return float(probs[self._attack_index]), "프롬프트 공격"
@@ -323,7 +325,9 @@ class KananaClassifier:
         LlamaConfig.validate_architecture = skip
         validators = getattr(LlamaConfig, "__class_validators__", None)
         if validators is not None:
-            LlamaConfig.__class_validators__ = [v for v in validators if v.__name__ != "validate_architecture"]
+            LlamaConfig.__class_validators__ = [
+                v for v in validators if v.__name__ != "validate_architecture"
+            ]
 
         self.name = "Kanana Safeguard-Prompt"
         self._torch = torch
