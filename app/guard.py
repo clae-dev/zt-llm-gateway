@@ -64,7 +64,8 @@ def _map_text(content: Any, fn) -> Any:
     if isinstance(content, list):
         return [
             {**part, "text": fn(part["text"])}
-            if isinstance(part, dict) and isinstance(part.get("text"), str) else part
+            if isinstance(part, dict) and isinstance(part.get("text"), str)
+            else part
             for part in content
         ]
     return content
@@ -76,7 +77,9 @@ def text_of(content: Any) -> str:
     return "\n".join(parts)
 
 
-def decide(rule_hits: list[injection.Hit], model_score: float | None, settings: Settings) -> tuple[str, float]:
+def decide(
+    rule_hits: list[injection.Hit], model_score: float | None, settings: Settings
+) -> tuple[str, float]:
     """규칙과 모델을 합쳐 판정한다.
 
     모델이 있으면 뜻은 모델이 판단하고, 규칙은 글자를 감춘 흔적 같은 구조적 신호만 단독 차단 권한을 갖는다.
