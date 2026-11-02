@@ -281,11 +281,17 @@ class HFClassifier:
         self.name = model_path.rstrip("/").split("/")[-1]
         self._torch = torch
         self._tok = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
-        self._model = AutoModelForSequenceClassification.from_pretrained(model_path, local_files_only=True)
+        self._model = AutoModelForSequenceClassification.from_pretrained(
+            model_path, local_files_only=True
+        )
         self._device = "cuda" if torch.cuda.is_available() else "cpu"
         self._model.to(self._device).eval()
         labels = {i: str(n).lower() for i, n in self._model.config.id2label.items()}
-        named = [i for i, n in labels.items() if any(k in n for k in ("inject", "jailbreak", "attack"))]
+        named = [
+            i
+            for i, n in labels.items()
+            if any(k in n for k in ("inject", "jailbreak", "attack"))
+        ]
         self._attack_index = named[0] if named else max(labels)
 
     def classify(self, text: str) -> tuple[float, str]:
