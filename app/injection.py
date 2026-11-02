@@ -200,7 +200,11 @@ def _scan_rules(text: str) -> list[Hit]:
     for rule in RULES:
         m = rule.pattern.search(views[rule.target])
         if m:
-            hits.append(Hit(rule.id, rule.category, rule.weight, _excerpt(views[rule.target], m)))
+            hits.append(
+                Hit(
+                    rule.id, rule.category, rule.weight, _excerpt(views[rule.target], m)
+                )
+            )
     return hits
 
 
@@ -208,7 +212,9 @@ def _decoded_payloads(text: str) -> list[str]:
     out = []
     for chunk in _BASE64.findall(text):
         try:
-            decoded = base64.b64decode(chunk + "=" * (-len(chunk) % 4), validate=True).decode("utf-8")
+            decoded = base64.b64decode(
+                chunk + "=" * (-len(chunk) % 4), validate=True
+            ).decode("utf-8")
         except (binascii.Error, UnicodeDecodeError):
             continue
         if decoded.isprintable() or "\n" in decoded:
