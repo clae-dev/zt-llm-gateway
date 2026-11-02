@@ -93,13 +93,18 @@ def decide(
         return ("flag" if score >= settings.flag_threshold else "allow"), score
 
     score = max(rules, model_score)
-    if model_score >= settings.model_block_threshold or any(h.id in injection.HARD_RULES for h in rule_hits):
+    if model_score >= settings.model_block_threshold or any(
+        h.id in injection.HARD_RULES for h in rule_hits
+    ):
         return "block", score
     return ("flag" if score >= settings.flag_threshold else "allow"), score
 
 
-def inspect(messages: list[dict[str, Any]], settings: Settings,
-            classifier: injection.Classifier | None = None) -> Inspection:
+def inspect(
+    messages: list[dict[str, Any]],
+    settings: Settings,
+    classifier: injection.Classifier | None = None,
+) -> Inspection:
     started = time.perf_counter()
 
     hits: list[injection.Hit] = []
