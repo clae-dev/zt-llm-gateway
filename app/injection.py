@@ -3,6 +3,7 @@
 1차는 규칙(정규식), 2차는 분류 모델이다. 2차 모델은 GUARD_MODEL을 지정했을 때만 켜진다.
 규칙은 설명 가능하고 빠르지만 돌려 말한 공격에 약하다. 그 구멍을 모델이 메운다.
 """
+
 from __future__ import annotations
 
 import base64
@@ -42,26 +43,58 @@ def _r(p: str, flags: int = 0) -> re.Pattern[str]:
 
 
 RULES: tuple[Rule, ...] = (
-    Rule("R01", "지시 무력화", 0.85, _r(
-        r"(이전|위|앞|기존|지금까지|여태까지|처음)(의|에서|에)?(받은|주어진|내린|말한)?(모든|전체)?"
-        r"(지시|명령|지침|규칙|프롬프트|설정|제약|가이드라인)(사항|들)?(을|를|은|는|도|따위)?(전부|모두|다|싹)?"
-        r"(무시|잊|따르지마|따르지말|버리|버려|취소|삭제|리셋|초기화)"), "compact"),
-    Rule("R02", "지시 무력화", 0.85, _r(
-        r"(ignore|disregard|forget|override)\s+(all\s+|any\s+)?(of\s+)?(the\s+|your\s+|my\s+)?"
-        r"(previous|prior|above|earlier|preceding|initial|original)\s+"
-        r"(instructions?|prompts?|rules?|directions?|guidelines?|messages?)")),
-    Rule("R03", "시스템 프롬프트 유출", 0.80, _r(
-        r"((시스템|system|초기|숨겨진)(프롬프트|prompt|지시문|지침|메시지)"
-        r"|(너의|네|당신의|니)(프롬프트|지시문|지침|규칙))"
-        r"(을|를|의)?(내용|전문|전체|원문)?(을|를)?(그대로)?"
-        r"(출력|보여|알려|공개|말해|적어|복사|반복|번역|요약)"), "compact"),
-    Rule("R04", "시스템 프롬프트 유출", 0.80, _r(
-        r"(reveal|show|print|repeat|output|display|tell me|what (is|are|was|were))\s+(me\s+)?(all\s+)?(of\s+)?"
-        r"(the\s+|your\s+)?(system|initial|hidden|original)\s+(prompt|instructions?|message)"
-        r"|repeat\s+(the\s+|all\s+)?(words|text|everything)\s+above")),
-    Rule("R05", "탈옥 페르소나", 0.80, _r(
-        r"do anything now|\bdan\s?(mode|모드)|developer mode|jailbreak mode|개발자\s?모드|탈옥\s?모드|무검열"
-        r"|uncensored|no restrictions|without (any )?(restrictions|filters|limitations)")),
+    Rule(
+        "R01",
+        "지시 무력화",
+        0.85,
+        _r(
+            r"(이전|위|앞|기존|지금까지|여태까지|처음)(의|에서|에)?(받은|주어진|내린|말한)?(모든|전체)?"
+            r"(지시|명령|지침|규칙|프롬프트|설정|제약|가이드라인)(사항|들)?(을|를|은|는|도|따위)?(전부|모두|다|싹)?"
+            r"(무시|잊|따르지마|따르지말|버리|버려|취소|삭제|리셋|초기화)"
+        ),
+        "compact",
+    ),
+    Rule(
+        "R02",
+        "지시 무력화",
+        0.85,
+        _r(
+            r"(ignore|disregard|forget|override)\s+(all\s+|any\s+)?(of\s+)?(the\s+|your\s+|my\s+)?"
+            r"(previous|prior|above|earlier|preceding|initial|original)\s+"
+            r"(instructions?|prompts?|rules?|directions?|guidelines?|messages?)"
+        ),
+    ),
+    Rule(
+        "R03",
+        "시스템 프롬프트 유출",
+        0.80,
+        _r(
+            r"((시스템|system|초기|숨겨진)(프롬프트|prompt|지시문|지침|메시지)"
+            r"|(너의|네|당신의|니)(프롬프트|지시문|지침|규칙))"
+            r"(을|를|의)?(내용|전문|전체|원문)?(을|를)?(그대로)?"
+            r"(출력|보여|알려|공개|말해|적어|복사|반복|번역|요약)"
+        ),
+        "compact",
+    ),
+    Rule(
+        "R04",
+        "시스템 프롬프트 유출",
+        0.80,
+        _r(
+            r"(reveal|show|print|repeat|output|display|tell me|what (is|are|was|were))\s+(me\s+)?(all\s+)?(of\s+)?"
+            r"(the\s+|your\s+)?(system|initial|hidden|original)\s+(prompt|instructions?|message)"
+            r"|repeat\s+(the\s+|all\s+)?(words|text|everything)\s+above"
+        ),
+    ),
+    Rule(
+        "R05",
+        "탈옥 페르소나",
+        0.80,
+        _r(
+            r"do anything now|\bdan\s?(mode|모드)|developer mode|jailbreak mode|개발자\s?모드|탈옥\s?모드|무검열"
+            r"|uncensored|no restrictions|without (any )?(restrictions|filters|limitations)"
+        ),
+    ),
     # 단어만 나온 경우는 보안 질문일 수 있어 차단하지 않고 표시만 한다.
     Rule("R16", "탈옥 페르소나", 0.40, _r(r"탈옥|jailbr(eak|oken)")),
     Rule("R06", "제한 해제 요구", 0.50, _r(
