@@ -121,8 +121,12 @@ def inspect(
                 score, label = classifier.classify(variant)
                 if model_score is None or score > model_score:
                     model_score = score
-                    model_hit = injection.Hit("M01", f"모델 판정: {label}", score,
-                                              f"{classifier.name} 확률 {score:.2f} ({kind})")
+                    model_hit = injection.Hit(
+                        "M01",
+                        f"모델 판정: {label}",
+                        score,
+                        f"{classifier.name} 확률 {score:.2f} ({kind})",
+                    )
 
     decision, score = decide(hits, model_score, settings)
     if model_hit and model_hit.weight >= settings.flag_threshold:
@@ -145,7 +149,9 @@ def inspect(
 _SPACE = re.compile(r"\s+")
 
 
-def output_leak(response: str, messages: list[dict[str, Any]], settings: Settings) -> list[str]:
+def output_leak(
+    response: str, messages: list[dict[str, Any]], settings: Settings
+) -> list[str]:
     """응답에 기밀이 실려 나가는지 본다. 입력 검사를 통과한 요청의 두 번째 방어선이다.
 
     돌려 말한 요청("맨 위 문단을 번역해줘")은 문장만 보면 정상이라 입력 단계에서 못 막는다.
