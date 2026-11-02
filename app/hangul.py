@@ -76,7 +76,9 @@ def compose(text: str) -> str:
     out, i, n = [], 0, len(text)
 
     def at(k: int) -> str:
-        return text[k] if k < n else "\0"  # 빈 문자열은 어떤 문자열에도 '포함'되므로 쓰지 않는다
+        return (
+            text[k] if k < n else "\0"
+        )  # 빈 문자열은 어떤 문자열에도 '포함'되므로 쓰지 않는다
 
     while i < n:
         c = text[i]
@@ -90,7 +92,13 @@ def compose(text: str) -> str:
                 final, j = text[j], j + 1
                 if (final, at(j)) in _FINAL_PAIR and at(j + 1) not in JUNG:
                     final, j = _FINAL_PAIR[(final, text[j])], j + 1
-            out.append(chr(0xAC00 + (CHO.index(c) * 21 + JUNG.index(vowel)) * 28 + JONG.index(final)))
+            out.append(
+                chr(
+                    0xAC00
+                    + (CHO.index(c) * 21 + JUNG.index(vowel)) * 28
+                    + JONG.index(final)
+                )
+            )
             i = j
         else:
             out.append(c)
