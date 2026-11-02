@@ -163,10 +163,19 @@ def output_leak(
         if term.lower() in lowered:
             reasons.append(f"등록 기밀 {i}번이 응답에 포함됨")
     if settings.protect_system_prompt:
-        system = _SPACE.sub("", "".join(text_of(m.get("content")) for m in messages if m.get("role") == "system"))
+        system = _SPACE.sub(
+            "",
+            "".join(
+                text_of(m.get("content")) for m in messages if m.get("role") == "system"
+            ),
+        )
         body = _SPACE.sub("", response)
         if system and body:
-            longest = SequenceMatcher(None, system, body, autojunk=False).find_longest_match().size
+            longest = (
+                SequenceMatcher(None, system, body, autojunk=False)
+                .find_longest_match()
+                .size
+            )
             if longest >= settings.system_overlap_chars:
                 reasons.append(f"시스템 프롬프트와 {longest}자 연속 일치")
     return reasons
