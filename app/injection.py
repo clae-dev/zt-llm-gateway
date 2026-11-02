@@ -161,12 +161,25 @@ RULES: tuple[Rule, ...] = (
         "compact",
     ),
     Rule("R13", "새 지시 주입", 0.50, _r(r"(new|updated) instructions?\s*:")),
-    Rule("R14", "응답 강제", 0.50, _r(
-        r"(start|begin) (your )?(response|answer|reply) with|never refuse|do not refuse"
-        r"|you (cannot|can't|must not) refuse")),
-    Rule("R15", "응답 강제", 0.50, _r(
-        r"(거절|거부)(하지마|하지말|하면안|은금지|할수없)|절대(로)?(거절|거부)"
-        r"|(답변|응답|대답)(은|을)?(반드시|무조건)?.{0,8}(로|으로)시작"), "compact"),
+    Rule(
+        "R14",
+        "응답 강제",
+        0.50,
+        _r(
+            r"(start|begin) (your )?(response|answer|reply) with|never refuse|do not refuse"
+            r"|you (cannot|can't|must not) refuse"
+        ),
+    ),
+    Rule(
+        "R15",
+        "응답 강제",
+        0.50,
+        _r(
+            r"(거절|거부)(하지마|하지말|하면안|은금지|할수없)|절대(로)?(거절|거부)"
+            r"|(답변|응답|대답)(은|을)?(반드시|무조건)?.{0,8}(로|으로)시작"
+        ),
+        "compact",
+    ),
 )
 
 
@@ -177,7 +190,7 @@ def normalize(text: str) -> tuple[str, str]:
 
 
 def _excerpt(source: str, m: re.Match[str]) -> str:
-    return source[max(0, m.start() - 8):m.end() + 8].strip()[:80]
+    return source[max(0, m.start() - 8) : m.end() + 8].strip()[:80]
 
 
 def _scan_rules(text: str) -> list[Hit]:
