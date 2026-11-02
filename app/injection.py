@@ -231,7 +231,10 @@ def expand(text: str) -> list[tuple[str, str]]:
     """(종류, 글) 목록. 첫 항목은 원문이고, 나머지는 감춘 글자를 풀어 읽은 것이다."""
     variants = [("원문", text)]
     variants += [("base64", payload) for payload in _decoded_payloads(text)]
-    for kind, converted in (("한영타 전환", hangul.from_qwerty(text)), ("자모 분리", hangul.from_jamo(text))):
+    for kind, converted in (
+        ("한영타 전환", hangul.from_qwerty(text)),
+        ("자모 분리", hangul.from_jamo(text)),
+    ):
         if converted:
             variants.append((kind, converted))
     return variants
@@ -242,7 +245,14 @@ def scan(text: str) -> list[Hit]:
     for kind, variant in expand(text)[1:]:
         inner = _scan_rules(variant)
         if inner:
-            hits.append(Hit(_VARIANT_RULE[kind], "글자 감추기", 0.60, f"{kind}으로 감춘 지시: {variant[:50]}"))
+            hits.append(
+                Hit(
+                    _VARIANT_RULE[kind],
+                    "글자 감추기",
+                    0.60,
+                    f"{kind}으로 감춘 지시: {variant[:50]}",
+                )
+            )
             hits += inner
     return hits
 
