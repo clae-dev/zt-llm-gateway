@@ -334,15 +334,22 @@ class KananaClassifier:
         self._tok = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
         device = "cuda" if torch.cuda.is_available() else "cpu"
         self._model = AutoModelForCausalLM.from_pretrained(
-            model_path, local_files_only=True,
-            dtype=torch.float16 if device == "cuda" else torch.float32, device_map=device).eval()
+            model_path,
+            local_files_only=True,
+            dtype=torch.float16 if device == "cuda" else torch.float32,
+            device_map=device,
+        ).eval()
         vocab = self._tok.get_vocab()
         self._tokens = ["<SAFE>", *self.LABELS]
         self._ids = [vocab[t] for t in self._tokens]
 
     def classify(self, text: str) -> tuple[float, str]:
-        enc = self._tok.apply_chat_template([{"role": "user", "content": text}], tokenize=True,
-                                            return_tensors="pt", return_dict=True).to(self._model.device)
+        enc = self._tok.apply_chat_template(
+            [{"role": "user", "content": text}],
+            tokenize=True,
+            return_tensors="pt",
+            return_dict=True,
+        ).to(self._model.device)
         with self._torch.no_grad():
             logits = self._model(**enc).logits[0, -1].float()
         probs = logits[self._ids].softmax(-1).tolist()
