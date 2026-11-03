@@ -299,10 +299,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             else {}
         )
         try:
-            resp = await request.app.state.http.get(f"{settings.upstream_base_url}/models", headers=headers)
+            resp = await request.app.state.http.get(
+                f"{settings.upstream_base_url}/models", headers=headers
+            )
             return JSONResponse(status_code=resp.status_code, content=resp.json())
         except (httpx.HTTPError, ValueError):
-            return _error(502, "LLM 서버에 연결하지 못했습니다.", "upstream_unreachable")
+            return _error(
+                502, "LLM 서버에 연결하지 못했습니다.", "upstream_unreachable"
+            )
 
     @app.get("/admin/logs")
     def admin_logs(request: Request, limit: int = 50):
