@@ -222,9 +222,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             inspection.decision = "block"
             detail = {**inspection.summary(), "stage": "output", "output_leak": leaks}
             log(pii.redact(raw, settings.secret_terms)[0], upstream_ms, detail)
-            resp = _error(400, "보안 정책에 따라 응답을 차단했습니다. (기밀 유출 의심)", "sensitive_output_blocked",
-                          guard={**detail, "request_id": request_id,
-                                 "latency_ms": {"guard": inspection.guard_ms, "upstream": upstream_ms}})
+            resp = _error(
+                400,
+                "보안 정책에 따라 응답을 차단했습니다. (기밀 유출 의심)",
+                "sensitive_output_blocked",
+                guard={
+                    **detail,
+                    "request_id": request_id,
+                    "latency_ms": {
+                        "guard": inspection.guard_ms,
+                        "upstream": upstream_ms,
+                    },
+                },
+            )
             resp.headers.update({**headers, "X-Guard-Decision": "block"})
             return resp
 
@@ -238,8 +248,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 logged.append(redacted)
                 for kind, n in counts.items():
                     output_pii[kind] = output_pii.get(kind, 0) + n
-                message["content"] = (inspection.masker.restore(redacted)
-                                      if settings.restore_pii else redacted)
+                message["content"] = (
+                    inspection.masker.restore(redacted)
+                    if settings.restore_pii
+                    else redacted
+                )
 
         summary = {**inspection.summary(), "output_pii": output_pii, "request_id": request_id,
                    "latency_ms": {"guard": inspection.guard_ms, "upstream": upstream_ms}}
