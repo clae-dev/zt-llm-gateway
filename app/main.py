@@ -115,10 +115,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return hashlib.sha256(key.encode()).hexdigest()[:8] if key else "anonymous"
 
     def require_admin(request: Request) -> None:
-        if settings.admin_token and request.headers.get("x-admin-token") != settings.admin_token:
+        if (
+            settings.admin_token
+            and request.headers.get("x-admin-token") != settings.admin_token
+        ):
             raise HTTPException(401, "관리자 토큰이 필요합니다.")
 
-    async def read_messages(request: Request) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    async def read_messages(
+        request: Request,
+    ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         try:
             body = await request.json()
         except ValueError:
