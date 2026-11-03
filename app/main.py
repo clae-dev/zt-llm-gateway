@@ -3,6 +3,7 @@
 기존 서비스는 base_url만 이 서버로 바꾸면 된다.
     client = OpenAI(base_url="http://localhost:8787/v1", api_key="...")
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -27,9 +28,17 @@ STATIC = Path(__file__).parent / "static"
 
 
 def _error(status: int, message: str, code: str, **extra: Any) -> JSONResponse:
-    return JSONResponse(status_code=status, content={
-        "error": {"message": message, "type": "policy_violation" if status == 400 else "gateway_error",
-                  "code": code}, **extra})
+    return JSONResponse(
+        status_code=status,
+        content={
+            "error": {
+                "message": message,
+                "type": "policy_violation" if status == 400 else "gateway_error",
+                "code": code,
+            },
+            **extra,
+        },
+    )
 
 
 def _sse(completion: dict[str, Any]):
