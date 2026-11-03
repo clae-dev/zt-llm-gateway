@@ -254,13 +254,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     else redacted
                 )
 
-        summary = {**inspection.summary(), "output_pii": output_pii, "request_id": request_id,
-                   "latency_ms": {"guard": inspection.guard_ms, "upstream": upstream_ms}}
-        log("\n".join(logged), upstream_ms, {**inspection.summary(), "output_pii": output_pii})
+        summary = {
+            **inspection.summary(),
+            "output_pii": output_pii,
+            "request_id": request_id,
+            "latency_ms": {"guard": inspection.guard_ms, "upstream": upstream_ms},
+        }
+        log(
+            "\n".join(logged),
+            upstream_ms,
+            {**inspection.summary(), "output_pii": output_pii},
+        )
         completion["guard"] = summary
 
         if body.get("stream"):
-            return StreamingResponse(_sse(completion), media_type="text/event-stream", headers=headers)
+            return StreamingResponse(
+                _sse(completion), media_type="text/event-stream", headers=headers
+            )
         return JSONResponse(content=completion, headers=headers)
 
     @app.post("/guard/inspect")
