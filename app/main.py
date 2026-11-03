@@ -187,11 +187,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         started = time.perf_counter()
         try:
             completion = await upstream.complete(
-                request.app.state.http, settings, {**body, "messages": inspection.masked_messages},
-                request.headers.get("authorization"))
+                request.app.state.http,
+                settings,
+                {**body, "messages": inspection.masked_messages},
+                request.headers.get("authorization"),
+            )
         except upstream.UpstreamError as e:
-            log("", round((time.perf_counter() - started) * 1000, 2),
-                {**inspection.summary(), "upstream_status": e.status})
+            log(
+                "",
+                round((time.perf_counter() - started) * 1000, 2),
+                {**inspection.summary(), "upstream_status": e.status},
+            )
             return JSONResponse(status_code=e.status, content=e.body, headers=headers)
         except httpx.HTTPError as e:
             log("", round((time.perf_counter() - started) * 1000, 2),
