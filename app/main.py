@@ -169,11 +169,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
 
         if inspection.decision == "block":
-            summary = {**inspection.summary(), "request_id": request_id,
-                       "latency_ms": {"guard": inspection.guard_ms, "upstream": 0.0}}
+            summary = {
+                **inspection.summary(),
+                "request_id": request_id,
+                "latency_ms": {"guard": inspection.guard_ms, "upstream": 0.0},
+            }
             log("", 0.0, inspection.summary())
-            resp = _error(400, "보안 정책에 따라 차단된 요청입니다. (프롬프트 공격 의심)",
-                          "prompt_injection_detected", guard=summary)
+            resp = _error(
+                400,
+                "보안 정책에 따라 차단된 요청입니다. (프롬프트 공격 의심)",
+                "prompt_injection_detected",
+                guard=summary,
+            )
             resp.headers.update(headers)
             return resp
 
