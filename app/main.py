@@ -129,7 +129,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         except ValueError:
             raise HTTPException(400, "JSON 본문이 아닙니다.")
         messages = body.get("messages") if isinstance(body, dict) else None
-        if not isinstance(messages, list) or not all(isinstance(m, dict) for m in messages):
+        if not isinstance(messages, list) or not all(
+            isinstance(m, dict) for m in messages
+        ):
             raise HTTPException(400, "messages 배열이 필요합니다.")
         return body, messages
 
@@ -142,8 +144,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
         inspection = guard.inspect(messages, settings, request.app.state.classifier)
         masked_prompt = "\n".join(
-            f"[{m.get('role')}] {guard.text_of(m.get('content'))}" for m in inspection.masked_messages)
-        headers = {"X-Guard-Request-Id": request_id, "X-Guard-Decision": inspection.decision}
+            f"[{m.get('role')}] {guard.text_of(m.get('content'))}"
+            for m in inspection.masked_messages
+        )
+        headers = {
+            "X-Guard-Request-Id": request_id,
+            "X-Guard-Decision": inspection.decision,
+        }
 
         def log(masked_response: str, upstream_ms: float, detail: dict[str, Any]) -> None:
             request.app.state.audit.write(
