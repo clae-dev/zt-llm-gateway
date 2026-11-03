@@ -3,6 +3,7 @@
 이름·주소처럼 형태가 정해지지 않은 항목은 정규식으로 잡을 수 없다.
 그 부분은 NER 모델 단계(로드맵)에서 Detector를 추가해 붙인다.
 """
+
 from __future__ import annotations
 
 import re
@@ -51,7 +52,9 @@ def _valid_card(m: re.Match[str]) -> bool:
 
 def _valid_biz(m: re.Match[str]) -> bool:
     d = _digits(m.group())
-    total = sum(a * b for a, b in zip(d[:9], (1, 3, 7, 1, 3, 7, 1, 3, 5))) + d[8] * 5 // 10
+    total = (
+        sum(a * b for a, b in zip(d[:9], (1, 3, 7, 1, 3, 7, 1, 3, 5))) + d[8] * 5 // 10
+    )
     if (10 - total % 10) % 10 == d[9]:
         return True
     # 검증식이 틀려도 앞에 '사업자'라고 써 있으면 가린다(오타·예시 번호 대비).
