@@ -152,11 +152,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "X-Guard-Decision": inspection.decision,
         }
 
-        def log(masked_response: str, upstream_ms: float, detail: dict[str, Any]) -> None:
+        def log(
+            masked_response: str, upstream_ms: float, detail: dict[str, Any]
+        ) -> None:
             request.app.state.audit.write(
-                request_id=request_id, client=client, model=model, decision=inspection.decision,
-                score=inspection.score, detail=detail, masked_prompt=masked_prompt,
-                masked_response=masked_response, guard_ms=inspection.guard_ms, upstream_ms=upstream_ms)
+                request_id=request_id,
+                client=client,
+                model=model,
+                decision=inspection.decision,
+                score=inspection.score,
+                detail=detail,
+                masked_prompt=masked_prompt,
+                masked_response=masked_response,
+                guard_ms=inspection.guard_ms,
+                upstream_ms=upstream_ms,
+            )
 
         if inspection.decision == "block":
             summary = {**inspection.summary(), "request_id": request_id,
