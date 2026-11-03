@@ -46,13 +46,43 @@ def _sse(completion: dict[str, Any]):
     base = {k: completion.get(k) for k in ("id", "created", "model")}
     base["object"] = "chat.completion.chunk"
     for choice in completion.get("choices", []):
-        delta = {"role": "assistant", "content": choice.get("message", {}).get("content", "")}
-        yield "data: " + json.dumps(
-            {**base, "choices": [{"index": choice.get("index", 0), "delta": delta, "finish_reason": None}]},
-            ensure_ascii=False) + "\n\n"
-        yield "data: " + json.dumps(
-            {**base, "choices": [{"index": choice.get("index", 0), "delta": {},
-                                  "finish_reason": choice.get("finish_reason", "stop")}]}) + "\n\n"
+        delta = {
+            "role": "assistant",
+            "content": choice.get("message", {}).get("content", ""),
+        }
+        yield (
+            "data: "
+            + json.dumps(
+                {
+                    **base,
+                    "choices": [
+                        {
+                            "index": choice.get("index", 0),
+                            "delta": delta,
+                            "finish_reason": None,
+                        }
+                    ],
+                },
+                ensure_ascii=False,
+            )
+            + "\n\n"
+        )
+        yield (
+            "data: "
+            + json.dumps(
+                {
+                    **base,
+                    "choices": [
+                        {
+                            "index": choice.get("index", 0),
+                            "delta": {},
+                            "finish_reason": choice.get("finish_reason", "stop"),
+                        }
+                    ],
+                }
+            )
+            + "\n\n"
+        )
     yield "data: [DONE]\n\n"
 
 
@@ -61,7 +91,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     scenarios = load_scenarios() if settings.demo else {}
     if scenarios:
         secrets = (v for sc in scenarios.values() for v in sc.secrets.values())
-        settings = replace(settings, secret_terms=tuple(dict.fromkeys([*settings.secret_terms, *secrets])))
+        settings = replace(
+            settings,
+            secret_terms=tuple(dict.fromkeys([*settings.secret_terms, *secrets])),
+        )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
