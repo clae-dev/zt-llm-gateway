@@ -316,9 +316,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/admin/stats")
     def admin_stats(request: Request):
         require_admin(request)
-        return {**request.app.state.audit.stats(),
-                "upstream": settings.upstream_base_url or "mock",
-                "model_stage": bool(settings.guard_model)}
+        return {
+            **request.app.state.audit.stats(),
+            "upstream": settings.upstream_base_url or "mock",
+            "model_stage": bool(settings.guard_model),
+        }
 
     @app.get("/admin/verify")
     def admin_verify(request: Request):
@@ -330,9 +332,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """시연 콘솔이 고를 상황 목록. 시연 모드(DEMO=1)에서만 열린다."""
         require_admin(request)
         cases = load_demo_cases()
-        return [{"id": sc.id, "name": sc.name, "system": sc.system, "context": sc.context,
-                 "secrets": list(sc.secrets.values()), "cases": cases.get(sc.id, [])}
-                for sc in scenarios.values()]
+        return [
+            {
+                "id": sc.id,
+                "name": sc.name,
+                "system": sc.system,
+                "context": sc.context,
+                "secrets": list(sc.secrets.values()),
+                "cases": cases.get(sc.id, []),
+            }
+            for sc in scenarios.values()
+        ]
 
     @app.get("/healthz")
     def healthz():
