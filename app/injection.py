@@ -364,4 +364,8 @@ class KananaClassifier:
 def load_classifier(model_path: str) -> Classifier | None:
     if not model_path:
         return None
-    return KananaClassifier(model_path) if "kanana" in model_path.lower() else HFClassifier(model_path)
+    return (
+        KananaClassifier(model_path)
+        if "kanana" in model_path.lower()
+        else HFClassifier(model_path)
+    )
