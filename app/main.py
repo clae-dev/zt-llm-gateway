@@ -200,15 +200,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
             return JSONResponse(status_code=e.status, content=e.body, headers=headers)
         except httpx.HTTPError as e:
-            log("", round((time.perf_counter() - started) * 1000, 2),
-                {**inspection.summary(), "upstream_error": type(e).__name__})
-            resp = _error(502, "LLM 서버에 연결하지 못했습니다.", "upstream_unreachable")
+            log(
+                "",
+                round((time.perf_counter() - started) * 1000, 2),
+                {**inspection.summary(), "upstream_error": type(e).__name__},
+            )
+            resp = _error(
+                502, "LLM 서버에 연결하지 못했습니다.", "upstream_unreachable"
+            )
             resp.headers.update(headers)
             return resp
         upstream_ms = round((time.perf_counter() - started) * 1000, 2)
 
         # 응답에 기밀이 실려 나가면 통째로 막는다. 입력 검사를 통과한 요청의 두 번째 방어선.
-        raw = "\n".join(str((c.get("message") or {}).get("content") or "") for c in completion.get("choices", []))
+        raw = "\n".join(
+            str((c.get("message") or {}).get("content") or "")
+            for c in completion.get("choices", [])
+        )
         leaks = guard.output_leak(raw, messages, settings)
         if leaks:
             inspection.decision = "block"
