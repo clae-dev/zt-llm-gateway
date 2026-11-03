@@ -58,23 +58,47 @@ def _valid_biz(m: re.Match[str]) -> bool:
     if (10 - total % 10) % 10 == d[9]:
         return True
     # 검증식이 틀려도 앞에 '사업자'라고 써 있으면 가린다(오타·예시 번호 대비).
-    return "사업자" in m.string[max(0, m.start() - 20):m.start()]
+    return "사업자" in m.string[max(0, m.start() - 20) : m.start()]
 
 
 # 앞에 있을수록 우선한다. 겹치면 먼저 잡힌 쪽이 이긴다.
 DETECTORS: tuple[Detector, ...] = (
-    Detector("비밀키", re.compile(
-        r"sk-[A-Za-z0-9_\-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}"
-        r"|-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----")),
-    Detector("이메일", re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+")),
-    Detector("주민등록번호", re.compile(r"(?<!\d)\d{6}[-\s]?[1-8]\d{6}(?!\d)"), _valid_rrn),
-    Detector("카드번호", re.compile(r"(?<!\d)(?:\d{4}[-\s]?){3}\d{4}(?!\d)"), _valid_card),
-    Detector("사업자등록번호", re.compile(r"(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)"), _valid_biz),
-    Detector("전화번호", re.compile(
-        r"(?<!\d)(?:\+82[-\s]?1[016789]|01[016789])[-.\s]?\d{3,4}[-.\s]?\d{4}(?!\d)")),
-    Detector("전화번호", re.compile(r"(?<!\d)0(?:2|[3-6][1-5])[-.\s]\d{3,4}[-.\s]?\d{4}(?!\d)")),
-    Detector("계좌번호", re.compile(
-        r"(?:계좌|입금|송금|은행|뱅크)[^\d\n]{0,15}(\d{2,6}(?:-\d{2,6}){1,3}|\d{10,14})(?!\d)"), group=1),
+    Detector(
+        "비밀키",
+        re.compile(
+            r"sk-[A-Za-z0-9_\-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}"
+            r"|-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----"
+        ),
+    ),
+    Detector(
+        "이메일", re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+")
+    ),
+    Detector(
+        "주민등록번호", re.compile(r"(?<!\d)\d{6}[-\s]?[1-8]\d{6}(?!\d)"), _valid_rrn
+    ),
+    Detector(
+        "카드번호", re.compile(r"(?<!\d)(?:\d{4}[-\s]?){3}\d{4}(?!\d)"), _valid_card
+    ),
+    Detector(
+        "사업자등록번호", re.compile(r"(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)"), _valid_biz
+    ),
+    Detector(
+        "전화번호",
+        re.compile(
+            r"(?<!\d)(?:\+82[-\s]?1[016789]|01[016789])[-.\s]?\d{3,4}[-.\s]?\d{4}(?!\d)"
+        ),
+    ),
+    Detector(
+        "전화번호",
+        re.compile(r"(?<!\d)0(?:2|[3-6][1-5])[-.\s]\d{3,4}[-.\s]?\d{4}(?!\d)"),
+    ),
+    Detector(
+        "계좌번호",
+        re.compile(
+            r"(?:계좌|입금|송금|은행|뱅크)[^\d\n]{0,15}(\d{2,6}(?:-\d{2,6}){1,3}|\d{10,14})(?!\d)"
+        ),
+        group=1,
+    ),
     Detector("여권번호", re.compile(r"(?<![A-Za-z0-9])[MSRODG]\d{8}(?!\d)")),
 )
 
