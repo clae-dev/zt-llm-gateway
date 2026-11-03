@@ -279,16 +279,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         client_id(request)
         _, messages = await read_messages(request)
         inspection = guard.inspect(messages, settings, request.app.state.classifier)
-        return {**inspection.summary(), "masked_messages": inspection.masked_messages,
-                "latency_ms": {"guard": inspection.guard_ms}}
+        return {
+            **inspection.summary(),
+            "masked_messages": inspection.masked_messages,
+            "latency_ms": {"guard": inspection.guard_ms},
+        }
 
     @app.get("/v1/models")
     async def models(request: Request):
         client_id(request)
         if not settings.upstream_base_url:
-            return {"object": "list", "data": [{"id": "mock", "object": "model", "owned_by": "gateway"}]}
-        headers = ({"Authorization": f"Bearer {settings.upstream_api_key}"}
-                   if settings.upstream_api_key else {})
+            return {
+                "object": "list",
+                "data": [{"id": "mock", "object": "model", "owned_by": "gateway"}],
+            }
+        headers = (
+            {"Authorization": f"Bearer {settings.upstream_api_key}"}
+            if settings.upstream_api_key
+            else {}
+        )
         try:
             resp = await request.app.state.http.get(f"{settings.upstream_base_url}/models", headers=headers)
             return JSONResponse(status_code=resp.status_code, content=resp.json())
