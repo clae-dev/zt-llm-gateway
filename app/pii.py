@@ -173,7 +173,7 @@ def redact(text: str, secret_terms: Iterable[str] = ()) -> tuple[str, Counter[st
     out, cursor, counts = [], 0, Counter()
     for f in find(text, secret_terms):
         counts[f.kind] += 1
-        out += [text[cursor:f.start], f"[{f.kind} 가림]"]
+        out += [text[cursor : f.start], f"[{f.kind} 가림]"]
         cursor = f.end
     out.append(text[cursor:])
     return "".join(out), counts
