@@ -113,7 +113,16 @@ def find(text: str, secret_terms: Iterable[str] = ()) -> list[Finding]:
             if det.validate and not det.validate(m):
                 continue
             candidates.append(
-                (priority, Finding(det.kind, m.start(det.group), m.end(det.group), m.group(det.group))))
+                (
+                    priority,
+                    Finding(
+                        det.kind,
+                        m.start(det.group),
+                        m.end(det.group),
+                        m.group(det.group),
+                    ),
+                )
+            )
 
     accepted: list[Finding] = []
     for _, f in sorted(candidates, key=lambda c: (c[0], c[1].start)):
@@ -145,7 +154,7 @@ class Masker:
                 placeholder = f"[{f.kind}#{self.counts[f.kind]}]"
                 self._by_value[key] = placeholder
                 self._originals[placeholder] = f.value
-            out += [text[cursor:f.start], self._by_value[key]]
+            out += [text[cursor : f.start], self._by_value[key]]
             cursor = f.end
         out.append(text[cursor:])
         return "".join(out)
