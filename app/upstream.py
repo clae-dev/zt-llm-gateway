@@ -1,4 +1,5 @@
 """실제 LLM 서버로 전달. 주소가 없으면 모의 응답으로 대신한다."""
+
 from __future__ import annotations
 
 import time
@@ -18,7 +19,9 @@ class UpstreamError(Exception):
 
 def _mock(body: dict[str, Any]) -> dict[str, Any]:
     # 모델이 실제로 받은 글을 그대로 돌려줘서, 마스킹이 됐는지 눈으로 확인할 수 있게 한다.
-    last_user = next((m for m in reversed(body["messages"]) if m.get("role") == "user"), {})
+    last_user = next(
+        (m for m in reversed(body["messages"]) if m.get("role") == "user"), {}
+    )
     received = text_of(last_user.get("content"))
     return {
         "id": "chatcmpl-mock",
