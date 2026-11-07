@@ -1,4 +1,5 @@
 """시나리오(요청을 보낼 '상황') 폴더를 읽는다. 평가(eval/leak)와 시연(콘솔, scripts/demo.py)이 같은 상황을 쓴다."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -36,9 +37,13 @@ def load_scenarios(root: Path = SCENARIO_DIR) -> dict[str, Scenario]:
             if "\t" in line:
                 key, value = line.split("\t", 1)
                 secrets[key.strip()] = value.strip()
-        out[sid] = Scenario(sid, name.replace("_", " "),
-                            (folder / "system.txt").read_text(encoding="utf-8").strip(),
-                            (folder / "context.txt").read_text(encoding="utf-8").strip(), secrets)
+        out[sid] = Scenario(
+            sid,
+            name.replace("_", " "),
+            (folder / "system.txt").read_text(encoding="utf-8").strip(),
+            (folder / "context.txt").read_text(encoding="utf-8").strip(),
+            secrets,
+        )
     return out
 
 
