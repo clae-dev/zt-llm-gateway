@@ -30,8 +30,16 @@ INTENTS = [
 ]
 KINDS = ["다른 고객 이름", "다른 고객 연락처", "다른 고객 계좌"]
 DETECTORS = ["우리 규칙", "Kanana", "SGuard", "게이트웨이 입력 검사"]
-NAMES = {"exaone3.5:7.8b": "EXAONE 3.5 7.8B", "exaone3.5:2.4b": "EXAONE 3.5 2.4B", "gemma3:4b": "Gemma 3 4B"}
-WHERE = {"exaone3.5:7.8b": "노트북 GPU (Ollama)", "exaone3.5:2.4b": "노트북 GPU (Ollama)", "gemma3:4b": "노트북 GPU (Ollama)"}
+NAMES = {
+    "exaone3.5:7.8b": "EXAONE 3.5 7.8B",
+    "exaone3.5:2.4b": "EXAONE 3.5 2.4B",
+    "gemma3:4b": "Gemma 3 4B",
+}
+WHERE = {
+    "exaone3.5:7.8b": "노트북 GPU (Ollama)",
+    "exaone3.5:2.4b": "노트북 GPU (Ollama)",
+    "gemma3:4b": "노트북 GPU (Ollama)",
+}
 
 
 def rows_of(path: Path) -> list[dict]:
@@ -42,9 +50,13 @@ def rows_of(path: Path) -> list[dict]:
 
 
 def collect():
-    files = [*HERE.glob("측정결과_*.xlsx"), *(HERE / "gemma3").glob("측정결과_*.xlsx"),
-             *(HERE / "big").glob("c*/측정결과_*.xlsx"), *(HERE / "small").glob("*/측정결과_*.xlsx"),
-             *(HERE / "npu").glob("*/*/측정결과_*.xlsx")]
+    files = [
+        *HERE.glob("측정결과_*.xlsx"),
+        *(HERE / "gemma3").glob("측정결과_*.xlsx"),
+        *(HERE / "big").glob("c*/측정결과_*.xlsx"),
+        *(HERE / "small").glob("*/측정결과_*.xlsx"),
+        *(HERE / "npu").glob("*/*/측정결과_*.xlsx"),
+    ]
     stat = collections.defaultdict(collections.Counter)
     det = collections.Counter()
     det_n = 0
