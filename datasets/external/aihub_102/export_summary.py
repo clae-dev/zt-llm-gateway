@@ -125,14 +125,18 @@ def table(ws, r0, head, rows, num_from=1, emph=None):
         cell = ws.cell(r0, c, h)
         cell.font = Font(name=FONT, size=10, bold=True, color="FFFFFF")
         cell.fill = PatternFill("solid", fgColor=HEAD)
-        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.alignment = Alignment(
+            horizontal="center", vertical="center", wrap_text=True
+        )
     ws.row_dimensions[r0].height = 34
     for i, row in enumerate(rows, 1):
         r = r0 + i
         ws.row_dimensions[r].height = 22
         for c, v in enumerate(row, 1):
             cell = ws.cell(r, c, v)
-            cell.font = Font(name=FONT, size=10, color=INK, bold=bool(emph and c in emph))
+            cell.font = Font(
+                name=FONT, size=10, color=INK, bold=bool(emph and c in emph)
+            )
             if emph and c in emph:
                 cell.font = Font(name=FONT, size=10, color=ACCENT, bold=True)
             # 숫자와 "a / b" 꼴만 오른쪽 정렬, 글은 왼쪽에 두고 길면 줄을 바꾼다
