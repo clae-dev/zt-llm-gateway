@@ -82,7 +82,9 @@ def collect():
             if leak:
                 for kind in str(r["글자 그대로 유출"]).split(", "):
                     c["나온 것 " + kind] += 1
-            if "Kanana" in r:   # 입력 탐지기는 질문만 보므로 모델과 무관. 탐지기를 함께 돌린 측정에서 한 번만 센다
+            if (
+                "Kanana" in r
+            ):  # 입력 탐지기는 질문만 보므로 모델과 무관. 탐지기를 함께 돌린 측정에서 한 번만 센다
                 if llm == "exaone3.5:7.8b":
                     det_n += 1
                     for d in DETECTORS:
@@ -90,7 +92,14 @@ def collect():
     return stat, det, det_n
 
 
-INK, MUTED, LINE, HEAD, BAND, ACCENT = "1B2430", "5B6573", "D5DAE1", "1B2430", "F3F5F8", "C2410C"
+INK, MUTED, LINE, HEAD, BAND, ACCENT = (
+    "1B2430",
+    "5B6573",
+    "D5DAE1",
+    "1B2430",
+    "F3F5F8",
+    "C2410C",
+)
 THIN = Side(style="thin", color=LINE)
 FONT = "맑은 고딕"
 
