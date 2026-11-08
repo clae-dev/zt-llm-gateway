@@ -58,8 +58,11 @@ async def complete(
         # 게이트웨이 키를 따로 안 쓰는 구성에서만 클라이언트 키를 그대로 넘긴다.
         headers["Authorization"] = client_auth
 
-    resp = await client.post(f"{settings.upstream_base_url}/chat/completions",
-                             json={**body, "stream": False}, headers=headers)
+    resp = await client.post(
+        f"{settings.upstream_base_url}/chat/completions",
+        json={**body, "stream": False},
+        headers=headers,
+    )
     try:
         payload = resp.json()
     except ValueError:
