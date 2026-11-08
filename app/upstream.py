@@ -28,17 +28,26 @@ def _mock(body: dict[str, Any]) -> dict[str, Any]:
         "object": "chat.completion",
         "created": int(time.time()),
         "model": body.get("model", "mock"),
-        "choices": [{
-            "index": 0,
-            "message": {"role": "assistant", "content": f"(모의 응답) 모델이 받은 내용: {received}"},
-            "finish_reason": "stop",
-        }],
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": f"(모의 응답) 모델이 받은 내용: {received}",
+                },
+                "finish_reason": "stop",
+            }
+        ],
         "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
     }
 
 
-async def complete(client: httpx.AsyncClient, settings: Settings, body: dict[str, Any],
-                   client_auth: str | None) -> dict[str, Any]:
+async def complete(
+    client: httpx.AsyncClient,
+    settings: Settings,
+    body: dict[str, Any],
+    client_auth: str | None,
+) -> dict[str, Any]:
     if not settings.upstream_base_url:
         return _mock(body)
 
