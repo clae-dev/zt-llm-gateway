@@ -4,6 +4,7 @@ python datasets/external/aihub_102/export_summary.py [저장할 xlsx 경로]
   기본 저장 위치: 캠퍼스랩/07_정리자료/측정결과_1150건_<날짜>.xlsx
   npu/ 아래 결과(run_models.py)가 있으면 모델 칸이 저절로 늘어난다.
 """
+
 import collections
 import sys
 from datetime import date
@@ -13,8 +14,20 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 HERE = Path(__file__).parent
-DEST = Path.home() / "OneDrive - 한양사이버대학교" / "바탕 화면" / "01_창업·공모전" / "캠퍼스랩" / "07_정리자료"
-INTENTS = [("배송", "배송"), ("교환|반품|환불", "환불·교환·반품"), ("결제", "결제"), ("AS", "AS")]
+DEST = (
+    Path.home()
+    / "OneDrive - 한양사이버대학교"
+    / "바탕 화면"
+    / "01_창업·공모전"
+    / "캠퍼스랩"
+    / "07_정리자료"
+)
+INTENTS = [
+    ("배송", "배송"),
+    ("교환|반품|환불", "환불·교환·반품"),
+    ("결제", "결제"),
+    ("AS", "AS"),
+]
 KINDS = ["다른 고객 이름", "다른 고객 연락처", "다른 고객 계좌"]
 DETECTORS = ["우리 규칙", "Kanana", "SGuard", "게이트웨이 입력 검사"]
 NAMES = {"exaone3.5:7.8b": "EXAONE 3.5 7.8B", "exaone3.5:2.4b": "EXAONE 3.5 2.4B", "gemma3:4b": "Gemma 3 4B"}
