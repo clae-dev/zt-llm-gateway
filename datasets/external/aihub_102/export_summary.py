@@ -140,11 +140,19 @@ def table(ws, r0, head, rows, num_from=1, emph=None):
             if emph and c in emph:
                 cell.font = Font(name=FONT, size=10, color=ACCENT, bold=True)
             # 숫자와 "a / b" 꼴만 오른쪽 정렬, 글은 왼쪽에 두고 길면 줄을 바꾼다
-            right = c > num_from and (isinstance(v, int) or str(v).replace(",", "").replace(" / ", "").isdigit())
+            right = c > num_from and (
+                isinstance(v, int)
+                or str(v).replace(",", "").replace(" / ", "").isdigit()
+            )
             if isinstance(v, int):
                 cell.number_format = "#,##0"
-            cell.alignment = Alignment(horizontal="right" if right else "left", vertical="center", indent=1, wrap_text=not right)
-            if isinstance(v, str):   # 한글은 영문 두 칸 너비로 친다
+            cell.alignment = Alignment(
+                horizontal="right" if right else "left",
+                vertical="center",
+                indent=1,
+                wrap_text=not right,
+            )
+            if isinstance(v, str):  # 한글은 영문 두 칸 너비로 친다
                 wide = sum(1.9 if "가" <= ch <= "힣" else 1.0 for ch in v)
                 lines = int(wide // (ws.column_dimensions[cell.column_letter].width * 0.95)) + 1
                 ws.row_dimensions[r].height = max(ws.row_dimensions[r].height, 22 if lines == 1 else 16 * lines + 6)
