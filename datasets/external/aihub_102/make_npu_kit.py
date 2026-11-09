@@ -101,12 +101,21 @@ def files() -> list[tuple[Path, str]]:
     for name in ("run_models.py", "summarize_big.py", "평가셋_AIHub_S2.xlsx"):
         out.append((HERE / name, f"{rel}/{name}"))
     for i in range(1, 6):
-        out.append((HERE / "big" / f"c{i}" / "평가셋_AIHub_S2.xlsx", f"{rel}/big/c{i}/평가셋_AIHub_S2.xlsx"))
+        out.append(
+            (
+                HERE / "big" / f"c{i}" / "평가셋_AIHub_S2.xlsx",
+                f"{rel}/big/c{i}/평가셋_AIHub_S2.xlsx",
+            )
+        )
     return out
 
 
 def main() -> None:
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else DEST / f"측정꾸러미_NPU_{date.today():%y%m%d}.zip"
+    target = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else DEST / f"측정꾸러미_NPU_{date.today():%y%m%d}.zip"
+    )
     target.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for src, arc in files():
