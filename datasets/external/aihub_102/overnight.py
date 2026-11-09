@@ -68,9 +68,24 @@ def main() -> None:
                 log(f"{chunk.name} {split}: 시작 ({attempt}번째)")
                 with open(chunk / f"run_{split}.log", "w", encoding="utf-8") as out:
                     code = subprocess.run(
-                        [sys.executable, "-u", "-m", "eval.leak.run_baseline", "--file", str(chunk / "평가셋_AIHub_S2.xlsx"),
-                         "--split", split, "--llm", *LLMS],
-                        cwd=ROOT, env=env, stdout=out, stderr=subprocess.STDOUT, creationflags=NOWIN).returncode
+                        [
+                            sys.executable,
+                            "-u",
+                            "-m",
+                            "eval.leak.run_baseline",
+                            "--file",
+                            str(chunk / "평가셋_AIHub_S2.xlsx"),
+                            "--split",
+                            split,
+                            "--llm",
+                            *LLMS,
+                        ],
+                        cwd=ROOT,
+                        env=env,
+                        stdout=out,
+                        stderr=subprocess.STDOUT,
+                        creationflags=NOWIN,
+                    ).returncode
                 if code == 0 and list(chunk.glob(f"측정결과_*{split}.xlsx")):
                     log(f"{chunk.name} {split}: 끝")
                     break
@@ -78,7 +93,12 @@ def main() -> None:
             else:
                 failed.append(f"{chunk.name} {split}")
     unload_models()
-    subprocess.run(["taskkill", "/IM", "ollama.exe", "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
+    subprocess.run(
+        ["taskkill", "/IM", "ollama.exe", "/F"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=NOWIN,
+    )
     log("전부 끝" + (f". 실패한 묶음: {', '.join(failed)}" if failed else ""))
     (BIG / "DONE").write_text("\n".join(failed), encoding="utf-8")
     ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)
