@@ -122,7 +122,9 @@ def main() -> None:
             z.write(src, f"{TOP}/{arc}")
         z.writestr(f"{TOP}/실행안내.md", GUIDE)
         z.writestr(f"{TOP}/requirements-측정.txt", "httpx>=0.27\nopenpyxl>=3.1\n")
-    print(f"{target}  ({target.stat().st_size / 1024:.0f} KB, 파일 {len(files()) + 2}개)")
+    print(
+        f"{target}  ({target.stat().st_size / 1024:.0f} KB, 파일 {len(files()) + 2}개)"
+    )
 
 
 if __name__ == "__main__":
