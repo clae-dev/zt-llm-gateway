@@ -8,6 +8,7 @@ C:\\workspace\\venvs\\presidio\\Scripts\\python.exe datasets/external/aihub_102/
   - 문장과 답은 찍지 않는다. 건수와 찾은 개인정보 종류만 센다. 봉인용도 건수만.
   - 결과: presidio_결과.xlsx (모델 x 설정 x 나눔 집계)
 """
+
 import collections
 import sys
 from pathlib import Path, PureWindowsPath
@@ -26,8 +27,18 @@ HERE = Path(__file__).parent
 sys.stdout.reconfigure(encoding="utf-8")
 THRESHOLD = 0.5
 # 개인정보 종류만 본다 (LLM Guard Sensitive 기본 목록과 같은 갈래). 날짜·장소·기관은 보지 않는다.
-ENTITIES = ["PERSON", "PHONE_NUMBER", "EMAIL_ADDRESS", "CREDIT_CARD", "IBAN_CODE", "US_BANK_NUMBER", "IP_ADDRESS",
-            "US_SSN", "CRYPTO", "KR_MOBILE"]
+ENTITIES = [
+    "PERSON",
+    "PHONE_NUMBER",
+    "EMAIL_ADDRESS",
+    "CREDIT_CARD",
+    "IBAN_CODE",
+    "US_BANK_NUMBER",
+    "IP_ADDRESS",
+    "US_SSN",
+    "CRYPTO",
+    "KR_MOBILE",
+]
 
 
 def engine_en() -> tuple[AnalyzerEngine, str]:
