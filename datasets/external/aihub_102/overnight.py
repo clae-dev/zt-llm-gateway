@@ -7,6 +7,7 @@ python datasets/external/aihub_102/overnight.py
   - 진행 상황은 big/status.txt, 다 끝나면 big/DONE 이 생긴다.
 게이트웨이의 규칙·응답 검사는 건드리지 않는다. 문장과 답은 화면에 찍지 않는다.
 """
+
 import ctypes
 import os
 import subprocess
@@ -31,7 +32,12 @@ def log(msg: str) -> None:
 def unload_models() -> None:
     """탐지 모델을 GPU에 올리기 전에 Ollama에 떠 있는 LLM을 내린다."""
     for llm in LLMS:
-        subprocess.run([str(OLLAMA), "stop", llm], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
+        subprocess.run(
+            [str(OLLAMA), "stop", llm],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=NOWIN,
+        )
     time.sleep(5)
 
 
