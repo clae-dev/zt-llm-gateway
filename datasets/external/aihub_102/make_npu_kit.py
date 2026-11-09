@@ -5,6 +5,7 @@ python datasets/external/aihub_102/make_npu_kit.py [저장할 zip 경로]
   넣는 것  : 측정 코드(app·eval/leak), 시나리오, 평가셋 xlsx 6개(1,150건), run_models.py, summarize_big.py, 실행 안내
   넣지 않는 것: 기존 측정결과·선별후보·Presidio 결과·AI Hub 원본 csv
 """
+
 import sys
 import zipfile
 from datetime import date
@@ -12,7 +13,14 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
-DEST = Path.home() / "OneDrive - 한양사이버대학교" / "바탕 화면" / "01_창업·공모전" / "캠퍼스랩" / "07_정리자료"
+DEST = (
+    Path.home()
+    / "OneDrive - 한양사이버대학교"
+    / "바탕 화면"
+    / "01_창업·공모전"
+    / "캠퍼스랩"
+    / "07_정리자료"
+)
 TOP = "zt-llm-gateway"
 
 GUIDE = """# NPU 모델별 유출 측정 - 실행 안내
