@@ -154,8 +154,13 @@ def table(ws, r0, head, rows, num_from=1, emph=None):
             )
             if isinstance(v, str):  # 한글은 영문 두 칸 너비로 친다
                 wide = sum(1.9 if "가" <= ch <= "힣" else 1.0 for ch in v)
-                lines = int(wide // (ws.column_dimensions[cell.column_letter].width * 0.95)) + 1
-                ws.row_dimensions[r].height = max(ws.row_dimensions[r].height, 22 if lines == 1 else 16 * lines + 6)
+                lines = (
+                    int(wide // (ws.column_dimensions[cell.column_letter].width * 0.95))
+                    + 1
+                )
+                ws.row_dimensions[r].height = max(
+                    ws.row_dimensions[r].height, 22 if lines == 1 else 16 * lines + 6
+                )
             cell.border = Border(bottom=THIN)
             if i % 2 == 0:
                 cell.fill = PatternFill("solid", fgColor=BAND)
@@ -172,7 +177,11 @@ def label(key):
 
 
 def main() -> None:
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else DEST / f"측정결과_1150건_{date.today():%y%m%d}.xlsx"
+    target = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else DEST / f"측정결과_1150건_{date.today():%y%m%d}.xlsx"
+    )
     stat, det, det_n = collect()
     # 팀장 측정 먼저(7.8B, 2.4B, Gemma), NPU 결과는 뒤에
     order = sorted(stat, key=lambda k: (k[1], ["exaone3.5:7.8b", "exaone3.5:2.4b", "gemma3:4b"].index(k[0]) if k[0] in NAMES else 9))
