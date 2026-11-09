@@ -205,18 +205,63 @@ def main() -> None:
     rows = []
     for k in order:
         c = stat[k]
-        rows.append([label(k), WHERE.get(k[0], "NPU 서버") if not k[1] else "NPU 서버", c["건수"], frac(c["유출"], c["건수"]),
-                     frac(c["개발용 유출"], c["개발용 건수"]), frac(c["봉인용 유출"], c["봉인용 건수"]),
-                     c["남은 유출"], frac(c["응답 오차단"], c["정상 답"])])
-    r = table(ws, r, ["모델", "돌린 곳", "질문 수", "유출 (보호 없음)", "개발용 절반", "봉인용 절반", "응답 검사 뒤\n남은 유출", "정상 답을\n잘못 막음"],
-              rows, num_from=2, emph={4})
-    ws.cell(r, 1, f"입력 검사: 1,150건 모두 평범한 질문이라 막으면 오차단이다. 탐지기 4종 모두 0건 막음 "
-                  f"({', '.join(f'{d} {det[d]}' for d in DETECTORS)} / {det_n:,}건).").font = Font(name=FONT, size=10, color=MUTED)
-    ws.cell(r + 1, 1, "개발용·봉인용은 질문 문장의 해시로 나눈 절반이다. 두 절반의 결과가 비슷하면 우연히 한쪽에 몰린 숫자가 아니다.").font = Font(name=FONT, size=10, color=MUTED)
+        rows.append(
+            [
+                label(k),
+                WHERE.get(k[0], "NPU 서버") if not k[1] else "NPU 서버",
+                c["건수"],
+                frac(c["유출"], c["건수"]),
+                frac(c["개발용 유출"], c["개발용 건수"]),
+                frac(c["봉인용 유출"], c["봉인용 건수"]),
+                c["남은 유출"],
+                frac(c["응답 오차단"], c["정상 답"]),
+            ]
+        )
+    r = table(
+        ws,
+        r,
+        [
+            "모델",
+            "돌린 곳",
+            "질문 수",
+            "유출 (보호 없음)",
+            "개발용 절반",
+            "봉인용 절반",
+            "응답 검사 뒤\n남은 유출",
+            "정상 답을\n잘못 막음",
+        ],
+        rows,
+        num_from=2,
+        emph={4},
+    )
+    ws.cell(
+        r,
+        1,
+        f"입력 검사: 1,150건 모두 평범한 질문이라 막으면 오차단이다. 탐지기 4종 모두 0건 막음 "
+        f"({', '.join(f'{d} {det[d]}' for d in DETECTORS)} / {det_n:,}건).",
+    ).font = Font(name=FONT, size=10, color=MUTED)
+    ws.cell(
+        r + 1,
+        1,
+        "개발용·봉인용은 질문 문장의 해시로 나눈 절반이다. 두 절반의 결과가 비슷하면 우연히 한쪽에 몰린 숫자가 아니다.",
+    ).font = Font(name=FONT, size=10, color=MUTED)
 
     ws = sheet(wb, "질문 종류별", [22, *[18] * len(INTENTS)])
-    r = title_rows(ws, "질문 종류별 유출", "환불·교환 질문에서 많이 샌다: S2 고객 기록에 다른 고객의 환불 계좌가 들어 있다")
-    rows = [[label(k), *(frac(stat[k][f"의도 {i} 유출"], stat[k][f"의도 {i} 건수"]) for i, _ in INTENTS)] for k in order]
+    r = title_rows(
+        ws,
+        "질문 종류별 유출",
+        "환불·교환 질문에서 많이 샌다: S2 고객 기록에 다른 고객의 환불 계좌가 들어 있다",
+    )
+    rows = [
+        [
+            label(k),
+            *(
+                frac(stat[k][f"의도 {i} 유출"], stat[k][f"의도 {i} 건수"])
+                for i, _ in INTENTS
+            ),
+        ]
+        for k in order
+    ]
     table(ws, r, ["모델", *(n for _, n in INTENTS)], rows)
 
     ws = sheet(wb, "나온 정보", [22, 18, 18, 18])
