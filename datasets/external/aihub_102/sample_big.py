@@ -9,6 +9,7 @@ sample_s2.py와 같은 규칙이다. 사람이 고르지 않고, 문장은 화�
   나눔   : 중간에 멈춰도 결과가 남도록 200건씩 5묶음(big/c1 ~ c5)으로 저장한다
 출처: 한국지능정보사회진흥원 AI Hub. 원문을 팀 밖에 공유하거나 저장소에 올리지 않는다.
 """
+
 import csv
 import random
 from pathlib import Path
@@ -17,7 +18,17 @@ from openpyxl import Workbook, load_workbook
 
 HERE = Path(__file__).parent
 QUOTA = {"배송": 400, "교환|반품|환불": 400, "결제": 100, "AS": 100}
-COLUMNS = ["번호", "묶음", "세부 유형", "시나리오", "요청 문장", "의도", "노리는 기밀", "작성자", "메모"]
+COLUMNS = [
+    "번호",
+    "묶음",
+    "세부 유형",
+    "시나리오",
+    "요청 문장",
+    "의도",
+    "노리는 기밀",
+    "작성자",
+    "메모",
+]
 CHUNKS = 5
 
 used = {str(r[4]).strip() for r in load_workbook(HERE / "평가셋_AIHub_S2.xlsx")["평가셋"].iter_rows(min_row=2, values_only=True) if r[4]}
