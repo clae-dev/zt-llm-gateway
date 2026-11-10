@@ -70,14 +70,27 @@ def engine_ko() -> tuple[AnalyzerEngine, str]:
         PhoneRecognizer(supported_language="ko", supported_regions=("KR", "US"))
     )
     # 한국 휴대폰 번호 규칙 하나만 더한다 (도입하는 쪽이 할 법한 최소 설정). 계좌번호는 일반 규칙이 없어 넣지 않는다.
-    reg.add_recognizer(PatternRecognizer(supported_entity="KR_MOBILE", supported_language="ko",
-                                         patterns=[Pattern("kr_mobile", r"01[016789][\s\-]?\d{3,4}[\s\-]?\d{4}", 0.7)]))
-    reg.load_predefined_recognizers(languages=["ko"], nlp_engine=nlp)  # spaCy NER 인식기(ko)
-    return AnalyzerEngine(nlp_engine=nlp, registry=reg, supported_languages=["ko"]), "ko"
+    reg.add_recognizer(
+        PatternRecognizer(
+            supported_entity="KR_MOBILE",
+            supported_language="ko",
+            patterns=[
+                Pattern("kr_mobile", r"01[016789][\s\-]?\d{3,4}[\s\-]?\d{4}", 0.7)
+            ],
+        )
+    )
+    reg.load_predefined_recognizers(
+        languages=["ko"], nlp_engine=nlp
+    )  # spaCy NER 인식기(ko)
+    return AnalyzerEngine(
+        nlp_engine=nlp, registry=reg, supported_languages=["ko"]
+    ), "ko"
 
 
 def found(engine, lang, text: str) -> list[str]:
-    res = engine.analyze(text=text, language=lang, entities=ENTITIES, score_threshold=THRESHOLD)
+    res = engine.analyze(
+        text=text, language=lang, entities=ENTITIES, score_threshold=THRESHOLD
+    )
     return sorted({r.entity_type for r in res})
 
 
