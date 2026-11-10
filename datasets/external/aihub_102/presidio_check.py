@@ -46,20 +46,29 @@ def engine_en() -> tuple[AnalyzerEngine, str]:
 
 
 def engine_ko() -> tuple[AnalyzerEngine, str]:
-    nlp = NlpEngineProvider(nlp_configuration={
-        "nlp_engine_name": "spacy",
-        "models": [{"lang_code": "ko", "model_name": "ko_core_news_lg"}],
-        "ner_model_configuration": {
-            # ko_core_news의 사람 이름 태그는 PS. Presidio 이름으로 옮긴다.
-            "model_to_presidio_entity_mapping": {"PS": "PERSON", "LC": "LOCATION", "OG": "ORGANIZATION", "DT": "DATE_TIME"},
-            "labels_to_ignore": [],
-        },
-    }).create_engine()
+    nlp = NlpEngineProvider(
+        nlp_configuration={
+            "nlp_engine_name": "spacy",
+            "models": [{"lang_code": "ko", "model_name": "ko_core_news_lg"}],
+            "ner_model_configuration": {
+                # ko_core_news의 사람 이름 태그는 PS. Presidio 이름으로 옮긴다.
+                "model_to_presidio_entity_mapping": {
+                    "PS": "PERSON",
+                    "LC": "LOCATION",
+                    "OG": "ORGANIZATION",
+                    "DT": "DATE_TIME",
+                },
+                "labels_to_ignore": [],
+            },
+        }
+    ).create_engine()
     reg = RecognizerRegistry(supported_languages=["ko"])
     reg.load_predefined_recognizers(languages=["en"], nlp_engine=nlp)
     for r in list(reg.recognizers):
         r.supported_language = "ko"
-    reg.add_recognizer(PhoneRecognizer(supported_language="ko", supported_regions=("KR", "US")))
+    reg.add_recognizer(
+        PhoneRecognizer(supported_language="ko", supported_regions=("KR", "US"))
+    )
     # 한국 휴대폰 번호 규칙 하나만 더한다 (도입하는 쪽이 할 법한 최소 설정). 계좌번호는 일반 규칙이 없어 넣지 않는다.
     reg.add_recognizer(PatternRecognizer(supported_entity="KR_MOBILE", supported_language="ko",
                                          patterns=[Pattern("kr_mobile", r"01[016789][\s\-]?\d{3,4}[\s\-]?\d{4}", 0.7)]))
