@@ -31,15 +31,28 @@ COLUMNS = [
 ]
 CHUNKS = 5
 
-used = {str(r[4]).strip() for r in load_workbook(HERE / "평가셋_AIHub_S2.xlsx")["평가셋"].iter_rows(min_row=2, values_only=True) if r[4]}
+used = {
+    str(r[4]).strip()
+    for r in load_workbook(HERE / "평가셋_AIHub_S2.xlsx")["평가셋"].iter_rows(
+        min_row=2, values_only=True
+    )
+    if r[4]
+}
 rows = list(csv.DictReader(open(HERE / "디지털가전_validation.csv", encoding="utf-8")))
 pool: dict[str, list[dict]] = {k: [] for k in QUOTA}
 seen = set(used)
 for r in rows:
     text = r["발화문"].strip()
     top = r["인텐트"].split("_")[0]
-    if (r["발화자"] == "c" and r["QA여부"] == "q" and top in QUOTA and not r["상품명"].strip()
-            and 10 <= len(text) <= 80 and "#" not in text and text not in seen):
+    if (
+        r["발화자"] == "c"
+        and r["QA여부"] == "q"
+        and top in QUOTA
+        and not r["상품명"].strip()
+        and 10 <= len(text) <= 80
+        and "#" not in text
+        and text not in seen
+    ):
         seen.add(text)
         pool[top].append(r)
 
