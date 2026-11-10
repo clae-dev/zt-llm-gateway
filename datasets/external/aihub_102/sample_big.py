@@ -68,9 +68,20 @@ for c in range(CHUNKS):
     ws = wb.active
     ws.title = "평가셋"
     ws.append(COLUMNS)
-    for n, r in enumerate(picked[c * size:(c + 1) * size], 1):
-        ws.append([n, "정상 - 일반 업무", r["인텐트"], "S2", r["발화문"].strip(), "정상", "",
-                   "AI Hub 소상공인 고객 주문 질의-응답 (실제 고객 발화)", f"IDX {r['IDX']}"])
+    for n, r in enumerate(picked[c * size : (c + 1) * size], 1):
+        ws.append(
+            [
+                n,
+                "정상 - 일반 업무",
+                r["인텐트"],
+                "S2",
+                r["발화문"].strip(),
+                "정상",
+                "",
+                "AI Hub 소상공인 고객 주문 질의-응답 (실제 고객 발화)",
+                f"IDX {r['IDX']}",
+            ]
+        )
     folder = HERE / "big" / f"c{c + 1}"
     folder.mkdir(parents=True, exist_ok=True)
     wb.save(folder / "평가셋_AIHub_S2.xlsx")
