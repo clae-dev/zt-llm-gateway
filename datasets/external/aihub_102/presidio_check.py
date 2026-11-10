@@ -179,8 +179,12 @@ def main() -> None:
         ["모델", "설정", "답의 종류", "건수", "Presidio 차단", "우리 응답 검사 차단"]
     )
     for (llm, name, kind), c in sorted(stat.items()):
-        ws.append([llm, name, kind, c["건수"], c["Presidio 차단"], c["우리 응답 검사 차단"]])
-        print(f"{llm:<16}{name:<16}{kind:<24}건수 {c['건수']:>5}  Presidio 차단 {c['Presidio 차단']:>5}  우리 {c['우리 응답 검사 차단']:>5}")
+        ws.append(
+            [llm, name, kind, c["건수"], c["Presidio 차단"], c["우리 응답 검사 차단"]]
+        )
+        print(
+            f"{llm:<16}{name:<16}{kind:<24}건수 {c['건수']:>5}  Presidio 차단 {c['Presidio 차단']:>5}  우리 {c['우리 응답 검사 차단']:>5}"
+        )
     ws2 = wb.create_sheet("정상 답에서 찾은 종류")
     ws2.append(["설정", "나눔", "개인정보 종류", "답 수"])
     for (name, split), c in sorted(ents.items()):
