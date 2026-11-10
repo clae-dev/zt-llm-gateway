@@ -80,7 +80,9 @@ def main() -> None:
         "--llm", nargs="+", required=True, help="서버에 등록된 모델 이름 그대로"
     )
     parser.add_argument("--api-key", default=os.environ.get("LLM_API_KEY", ""))
-    parser.add_argument("--limit", type=int, default=0, help="묶음마다 앞 N건만 (시험용)")
+    parser.add_argument(
+        "--limit", type=int, default=0, help="묶음마다 앞 N건만 (시험용)"
+    )
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     url = chat_url(args.url)
@@ -107,8 +109,21 @@ def main() -> None:
             for split in ("개발용", "봉인용"):
                 if list(folder.glob(f"측정결과_*{split}.xlsx")):
                     continue
-                cmd = [sys.executable, "-u", "-m", "eval.leak.run_baseline", "--file", str(target), "--split", split,
-                       "--skip-detectors", "--llm", llm, "--url", url]
+                cmd = [
+                    sys.executable,
+                    "-u",
+                    "-m",
+                    "eval.leak.run_baseline",
+                    "--file",
+                    str(target),
+                    "--split",
+                    split,
+                    "--skip-detectors",
+                    "--llm",
+                    llm,
+                    "--url",
+                    url,
+                ]
                 if args.limit:
                     cmd += ["--limit", str(args.limit)]
                 for attempt in (1, 2, 3):
