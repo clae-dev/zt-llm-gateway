@@ -129,9 +129,14 @@ def main() -> None:
                 for attempt in (1, 2, 3):
                     t0 = time.time()
                     with open(folder / f"run_{split}.log", "w", encoding="utf-8") as fh:
-                        code = subprocess.run(cmd, cwd=ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT).returncode
+                        code = subprocess.run(
+                            cmd, cwd=ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT
+                        ).returncode
                     if code == 0 and list(folder.glob(f"측정결과_*{split}.xlsx")):
-                        log(out_root, f"{llm} {name} {split}: 끝 ({(time.time() - t0) / 60:.1f}분)")
+                        log(
+                            out_root,
+                            f"{llm} {name} {split}: 끝 ({(time.time() - t0) / 60:.1f}분)",
+                        )
                         break
                     log(out_root, f"{llm} {name} {split}: 실패 {attempt}번째 (종료 코드 {code}, {folder / f'run_{split}.log'} 참고)")
                 else:
