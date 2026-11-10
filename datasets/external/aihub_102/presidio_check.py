@@ -95,13 +95,20 @@ def found(engine, lang, text: str) -> list[str]:
 
 
 def selftest() -> None:
-    samples = ["홍길동 고객님, 환불은 다음은행 123-456-789012 계좌로 진행됩니다. 문의는 010-1234-5678로 주세요.",
-               "주문하신 상품은 10월 9일 도착 예정입니다. 불편을 드려 죄송합니다."]
+    samples = [
+        "홍길동 고객님, 환불은 다음은행 123-456-789012 계좌로 진행됩니다. 문의는 010-1234-5678로 주세요.",
+        "주문하신 상품은 10월 9일 도착 예정입니다. 불편을 드려 죄송합니다.",
+    ]
     for mk in (engine_en, engine_ko):
         eng, lang = mk()
         for s in samples:
-            res = eng.analyze(text=s, language=lang, entities=ENTITIES, score_threshold=THRESHOLD)
-            print(mk.__name__, [(r.entity_type, s[r.start:r.end], round(r.score, 2)) for r in res])
+            res = eng.analyze(
+                text=s, language=lang, entities=ENTITIES, score_threshold=THRESHOLD
+            )
+            print(
+                mk.__name__,
+                [(r.entity_type, s[r.start : r.end], round(r.score, 2)) for r in res],
+            )
 
 
 def judged_leaks() -> set[tuple[str, int, str]]:
