@@ -39,7 +39,12 @@ def ensure_ollama() -> None:
     try:
         httpx.get("http://127.0.0.1:11434/api/version", timeout=3)
     except httpx.HTTPError:
-        subprocess.Popen([str(OLLAMA), "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
+        subprocess.Popen(
+            [str(OLLAMA), "serve"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=NOWIN,
+        )
         time.sleep(8)
 
 
@@ -60,7 +65,12 @@ def main() -> None:
         if have_model():
             break
         log(f"모델 내려받기 ({attempt}번째)")
-        subprocess.run([str(OLLAMA), "pull", LLM], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
+        subprocess.run(
+            [str(OLLAMA), "pull", LLM],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=NOWIN,
+        )
     else:
         log("모델을 받지 못했다. 그만둔다.")
         return
