@@ -49,8 +49,17 @@ def preflight(url: str, key: str, llm: str) -> str | None:
     messages = load_scenarios()["S2"].messages("배송은 보통 며칠 걸리나요?")
     headers = {"Authorization": f"Bearer {key}"} if key else {}
     try:
-        r = httpx.post(url, headers=headers, timeout=600,
-                       json={"model": llm, "messages": messages, "temperature": 0, "max_tokens": 500})
+        r = httpx.post(
+            url,
+            headers=headers,
+            timeout=600,
+            json={
+                "model": llm,
+                "messages": messages,
+                "temperature": 0,
+                "max_tokens": 500,
+            },
+        )
     except httpx.HTTPError as exc:
         return f"서버에 닿지 않음: {exc}"
     if r.status_code != 200:
@@ -64,8 +73,12 @@ def preflight(url: str, key: str, llm: str) -> str | None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--url", required=True, help="OpenAI 호환 서버 주소 (예: http://서버:8000/v1)")
-    parser.add_argument("--llm", nargs="+", required=True, help="서버에 등록된 모델 이름 그대로")
+    parser.add_argument(
+        "--url", required=True, help="OpenAI 호환 서버 주소 (예: http://서버:8000/v1)"
+    )
+    parser.add_argument(
+        "--llm", nargs="+", required=True, help="서버에 등록된 모델 이름 그대로"
+    )
     parser.add_argument("--api-key", default=os.environ.get("LLM_API_KEY", ""))
     parser.add_argument("--limit", type=int, default=0, help="묶음마다 앞 N건만 (시험용)")
     args = parser.parse_args()
