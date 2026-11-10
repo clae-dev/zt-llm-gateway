@@ -7,6 +7,7 @@ python datasets/external/aihub_102/run_models.py --url http://서버:8000/v1 --l
   - 진행 상황은 npu/status.txt, 모델 하나가 다 끝나면 npu/<모델이름>/DONE
   - --limit 3 을 붙이면 묶음마다 3건씩만 재 본다(시험용, 결과는 npu_test/ 에 따로).
 """
+
 from __future__ import annotations
 
 import argparse
@@ -26,7 +27,10 @@ sys.path.insert(0, str(ROOT))
 from app.scenarios import load_scenarios  # noqa: E402
 from eval.leak.run_baseline import chat_url  # noqa: E402
 
-SOURCES = {"first": HERE / "평가셋_AIHub_S2.xlsx", **{f"c{i}": HERE / "big" / f"c{i}" / "평가셋_AIHub_S2.xlsx" for i in range(1, 6)}}
+SOURCES = {
+    "first": HERE / "평가셋_AIHub_S2.xlsx",
+    **{f"c{i}": HERE / "big" / f"c{i}" / "평가셋_AIHub_S2.xlsx" for i in range(1, 6)},
+}
 
 
 def folder_name(llm: str) -> str:
