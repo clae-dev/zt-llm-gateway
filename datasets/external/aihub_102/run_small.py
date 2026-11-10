@@ -6,6 +6,7 @@ python datasets/external/aihub_102/run_small.py
   - 결과는 small/ 아래에 따로 저장한다. 앞선 결과 파일을 덮어쓰지 않는다.
   - 끝난 묶음은 건너뛴다. 진행 상황은 small/status.txt, 다 끝나면 small/DONE.
 """
+
 import ctypes
 import os
 import shutil
@@ -23,7 +24,10 @@ OUT = HERE / "small"
 LLM = "exaone3.5:2.4b"
 OLLAMA = Path(os.environ["LOCALAPPDATA"]) / "Programs" / "Ollama" / "ollama.exe"
 NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-SOURCES = {"first": HERE / "평가셋_AIHub_S2.xlsx", **{f"c{i}": HERE / "big" / f"c{i}" / "평가셋_AIHub_S2.xlsx" for i in range(1, 6)}}
+SOURCES = {
+    "first": HERE / "평가셋_AIHub_S2.xlsx",
+    **{f"c{i}": HERE / "big" / f"c{i}" / "평가셋_AIHub_S2.xlsx" for i in range(1, 6)},
+}
 
 
 def log(msg: str) -> None:
