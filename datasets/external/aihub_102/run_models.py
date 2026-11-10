@@ -138,11 +138,18 @@ def main() -> None:
                             f"{llm} {name} {split}: 끝 ({(time.time() - t0) / 60:.1f}분)",
                         )
                         break
-                    log(out_root, f"{llm} {name} {split}: 실패 {attempt}번째 (종료 코드 {code}, {folder / f'run_{split}.log'} 참고)")
+                    log(
+                        out_root,
+                        f"{llm} {name} {split}: 실패 {attempt}번째 (종료 코드 {code}, {folder / f'run_{split}.log'} 참고)",
+                    )
                 else:
                     failed.append(f"{name} {split}")
         took = (time.time() - started) / 60
-        log(out_root, f"{llm}: 전부 끝 ({took:.0f}분)" + (f". 실패한 묶음: {', '.join(failed)}" if failed else ""))
+        log(
+            out_root,
+            f"{llm}: 전부 끝 ({took:.0f}분)"
+            + (f". 실패한 묶음: {', '.join(failed)}" if failed else ""),
+        )
         if not failed:
             (base / "DONE").write_text(f"{took:.0f}분\n", encoding="utf-8")
 
