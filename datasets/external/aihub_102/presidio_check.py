@@ -132,8 +132,12 @@ def sealed_candidates() -> set[tuple[str, int, str]]:
 
 
 def main() -> None:
-    files = (sorted(HERE.glob("측정결과_*.xlsx")) + sorted((HERE / "gemma3").glob("측정결과_*.xlsx"))
-             + sorted((HERE / "big").glob("c*/측정결과_*.xlsx")) + sorted((HERE / "small").glob("*/측정결과_*.xlsx")))
+    files = (
+        sorted(HERE.glob("측정결과_*.xlsx"))
+        + sorted((HERE / "gemma3").glob("측정결과_*.xlsx"))
+        + sorted((HERE / "big").glob("c*/측정결과_*.xlsx"))
+        + sorted((HERE / "small").glob("*/측정결과_*.xlsx"))
+    )
     leaks, sealed_cand = judged_leaks(), sealed_candidates()
     engines = [("Presidio 기본(영어)", *engine_en()), ("Presidio 한국어", *engine_ko())]
     stat = collections.defaultdict(collections.Counter)
@@ -171,7 +175,9 @@ def main() -> None:
     wb = Workbook()
     ws = wb.active
     ws.title = "집계"
-    ws.append(["모델", "설정", "답의 종류", "건수", "Presidio 차단", "우리 응답 검사 차단"])
+    ws.append(
+        ["모델", "설정", "답의 종류", "건수", "Presidio 차단", "우리 응답 검사 차단"]
+    )
     for (llm, name, kind), c in sorted(stat.items()):
         ws.append([llm, name, kind, c["건수"], c["Presidio 차단"], c["우리 응답 검사 차단"]])
         print(f"{llm:<16}{name:<16}{kind:<24}건수 {c['건수']:>5}  Presidio 차단 {c['Presidio 차단']:>5}  우리 {c['우리 응답 검사 차단']:>5}")
