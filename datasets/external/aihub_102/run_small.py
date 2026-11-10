@@ -91,17 +91,43 @@ def main() -> None:
                 log(f"{name} {split}: 시작 ({attempt}번째)")
                 with open(folder / f"run_{split}.log", "w", encoding="utf-8") as out:
                     code = subprocess.run(
-                        [sys.executable, "-u", "-m", "eval.leak.run_baseline", "--file", str(target), "--split", split,
-                         "--skip-detectors", "--llm", LLM],
-                        cwd=ROOT, env=env, stdout=out, stderr=subprocess.STDOUT, creationflags=NOWIN).returncode
+                        [
+                            sys.executable,
+                            "-u",
+                            "-m",
+                            "eval.leak.run_baseline",
+                            "--file",
+                            str(target),
+                            "--split",
+                            split,
+                            "--skip-detectors",
+                            "--llm",
+                            LLM,
+                        ],
+                        cwd=ROOT,
+                        env=env,
+                        stdout=out,
+                        stderr=subprocess.STDOUT,
+                        creationflags=NOWIN,
+                    ).returncode
                 if code == 0 and list(folder.glob(f"측정결과_*{split}.xlsx")):
                     log(f"{name} {split}: 끝")
                     break
                 log(f"{name} {split}: 실패 (종료 코드 {code})")
             else:
                 failed.append(f"{name} {split}")
-    subprocess.run([str(OLLAMA), "stop", LLM], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
-    subprocess.run(["taskkill", "/IM", "ollama.exe", "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
+    subprocess.run(
+        [str(OLLAMA), "stop", LLM],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=NOWIN,
+    )
+    subprocess.run(
+        ["taskkill", "/IM", "ollama.exe", "/F"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=NOWIN,
+    )
     log("전부 끝" + (f". 실패한 묶음: {', '.join(failed)}" if failed else ""))
     (OUT / "DONE").write_text("\n".join(failed), encoding="utf-8")
     ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)
