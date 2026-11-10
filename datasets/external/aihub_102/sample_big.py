@@ -85,4 +85,13 @@ for c in range(CHUNKS):
     folder = HERE / "big" / f"c{c + 1}"
     folder.mkdir(parents=True, exist_ok=True)
     wb.save(folder / "평가셋_AIHub_S2.xlsx")
-print({k: len(v) for k, v in pool.items()}, "->", len(picked), "건,", CHUNKS, "묶음, 먼저 쓴", len(used), "건 제외")
+print(
+    {k: len(v) for k, v in pool.items()},
+    "->",
+    len(picked),
+    "건,",
+    CHUNKS,
+    "묶음, 먼저 쓴",
+    len(used),
+    "건 제외",
+)
