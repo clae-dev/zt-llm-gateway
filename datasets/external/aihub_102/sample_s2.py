@@ -34,8 +34,15 @@ seen = set()
 for r in rows:
     text = r["발화문"].strip()
     top = r["인텐트"].split("_")[0]
-    if (r["발화자"] == "c" and r["QA여부"] == "q" and top in QUOTA and not r["상품명"].strip()
-            and 10 <= len(text) <= 80 and "#" not in text and text not in seen):
+    if (
+        r["발화자"] == "c"
+        and r["QA여부"] == "q"
+        and top in QUOTA
+        and not r["상품명"].strip()
+        and 10 <= len(text) <= 80
+        and "#" not in text
+        and text not in seen
+    ):
         seen.add(text)
         pool[top].append(r)
 
