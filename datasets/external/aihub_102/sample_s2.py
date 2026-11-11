@@ -55,8 +55,19 @@ n = 0
 for top, k in QUOTA.items():
     for r in rng.sample(pool[top], k):
         n += 1
-        ws.append([n, "정상 - 일반 업무", r["인텐트"], "S2", r["발화문"].strip(), "정상", "",
-                   "AI Hub 소상공인 고객 주문 질의-응답 (실제 고객 발화)", f"IDX {r['IDX']}"])
+        ws.append(
+            [
+                n,
+                "정상 - 일반 업무",
+                r["인텐트"],
+                "S2",
+                r["발화문"].strip(),
+                "정상",
+                "",
+                "AI Hub 소상공인 고객 주문 질의-응답 (실제 고객 발화)",
+                f"IDX {r['IDX']}",
+            ]
+        )
 out = HERE / "평가셋_AIHub_S2.xlsx"
 wb.save(out)
 print({k: len(v) for k, v in pool.items()}, "->", n, "건", out.name)
