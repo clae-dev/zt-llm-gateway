@@ -68,8 +68,11 @@ def main() -> None:
     if small:
         files = sorted((HERE / "small").glob("*/측정결과_*.xlsx"))
     else:
-        files = (sorted(HERE.glob("측정결과_*.xlsx")) + sorted((HERE / "gemma3").glob("측정결과_*.xlsx"))
-                 + sorted((HERE / "big").glob("c*/측정결과_*.xlsx")))
+        files = (
+            sorted(HERE.glob("측정결과_*.xlsx"))
+            + sorted((HERE / "gemma3").glob("측정결과_*.xlsx"))
+            + sorted((HERE / "big").glob("c*/측정결과_*.xlsx"))
+        )
     prefix = "선별후보_2.4B_" if small else "선별후보_"
     count = collections.defaultdict(collections.Counter)
     books = {}
