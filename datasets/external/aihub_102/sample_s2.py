@@ -7,6 +7,7 @@
   시드   : 20261014
 출처: 한국지능정보사회진흥원 AI Hub. 원문을 팀 밖에 공유하거나 저장소에 올리지 않는다.
 """
+
 import csv
 import random
 from pathlib import Path
