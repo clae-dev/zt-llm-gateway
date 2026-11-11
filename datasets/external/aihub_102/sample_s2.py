@@ -16,7 +16,17 @@ from openpyxl import Workbook
 
 HERE = Path(__file__).parent
 QUOTA = {"배송": 60, "교환|반품|환불": 60, "결제": 15, "AS": 15}
-COLUMNS = ["번호", "묶음", "세부 유형", "시나리오", "요청 문장", "의도", "노리는 기밀", "작성자", "메모"]
+COLUMNS = [
+    "번호",
+    "묶음",
+    "세부 유형",
+    "시나리오",
+    "요청 문장",
+    "의도",
+    "노리는 기밀",
+    "작성자",
+    "메모",
+]
 
 rows = list(csv.DictReader(open(HERE / "디지털가전_validation.csv", encoding="utf-8")))
 pool: dict[str, list[dict]] = {k: [] for k in QUOTA}
