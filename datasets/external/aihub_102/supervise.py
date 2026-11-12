@@ -7,6 +7,7 @@ python datasets/external/aihub_102/supervise.py
   - 키보드·마우스 입력이 5분 넘게 없으면 화면만 끈다(절전은 아니다). 아무 키나 누르면 다시 켜진다.
   - 도는 동안 PC가 절전으로 들어가지 않게 한다. 설정은 바꾸지 않고, 끝나면 풀린다.
 """
+
 import ctypes
 import os
 import subprocess
