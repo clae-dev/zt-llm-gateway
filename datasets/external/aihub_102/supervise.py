@@ -48,7 +48,12 @@ def log(msg: str) -> None:
 
 def clean_memory(proc: subprocess.Popen | None) -> None:
     if proc and proc.poll() is None:
-        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
+        subprocess.run(
+            ["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=NOWIN,
+        )
     for llm in ("exaone3.5:7.8b", "gemma3:4b"):
         subprocess.run([str(OLLAMA), "stop", llm], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN, timeout=60)
     for name in ("llama-server.exe", "ollama.exe"):
