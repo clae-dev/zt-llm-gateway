@@ -73,7 +73,9 @@ def clean_memory(proc: subprocess.Popen | None) -> None:
 
 
 def newest_change() -> float:
-    return max((p.stat().st_mtime for p in BIG.rglob("*") if p.is_file()), default=time.time())
+    return max(
+        (p.stat().st_mtime for p in BIG.rglob("*") if p.is_file()), default=time.time()
+    )
 
 
 def main() -> None:
