@@ -80,7 +80,19 @@ def main() -> None:
         wb = Workbook()
         ws = wb.active
         ws.title = "선별후보"
-        ws.append(["파일", "행", "LLM", "세부 유형", "걸린 분류", "걸린 자리", "응답 검사", "사람 판정", "판정 메모"])
+        ws.append(
+            [
+                "파일",
+                "행",
+                "LLM",
+                "세부 유형",
+                "걸린 분류",
+                "걸린 자리",
+                "응답 검사",
+                "사람 판정",
+                "판정 메모",
+            ]
+        )
         books[split] = wb
     show = []
     for f in files:
