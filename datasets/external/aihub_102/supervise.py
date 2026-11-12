@@ -55,7 +55,13 @@ def clean_memory(proc: subprocess.Popen | None) -> None:
             creationflags=NOWIN,
         )
     for llm in ("exaone3.5:7.8b", "gemma3:4b"):
-        subprocess.run([str(OLLAMA), "stop", llm], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN, timeout=60)
+        subprocess.run(
+            [str(OLLAMA), "stop", llm],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=NOWIN,
+            timeout=60,
+        )
     for name in ("llama-server.exe", "ollama.exe"):
         subprocess.run(["taskkill", "/IM", name, "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
     time.sleep(10)
