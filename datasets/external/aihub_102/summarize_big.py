@@ -22,7 +22,7 @@ def rows_of(path: Path) -> list[dict]:
 
 
 def report(title: str, files: list[Path]) -> None:
-    if not files:   # 측정 꾸러미에는 기존 결과 파일이 없다
+    if not files:  # 측정 꾸러미에는 기존 결과 파일이 없다
         return
     stat = collections.defaultdict(lambda: collections.Counter())
     for f in files:
