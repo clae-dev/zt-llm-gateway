@@ -99,7 +99,9 @@ def main() -> None:
             started = time.time()
         elif time.time() - max(newest_change(), started) > STALL_S:
             restarts += 1
-            log(f"45분 동안 진행이 없다. 메모리를 정리하고 다시 시작한다. {restarts}번째")
+            log(
+                f"45분 동안 진행이 없다. 메모리를 정리하고 다시 시작한다. {restarts}번째"
+            )
             clean_memory(proc)
             proc = None
             continue
