@@ -86,7 +86,9 @@ def main() -> None:
         if proc is None or proc.poll() is not None:
             if proc is not None:
                 restarts += 1
-                log(f"측정이 꺼졌다(종료 코드 {proc.returncode}). 메모리를 정리하고 다시 시작한다. {restarts}번째")
+                log(
+                    f"측정이 꺼졌다(종료 코드 {proc.returncode}). 메모리를 정리하고 다시 시작한다. {restarts}번째"
+                )
                 clean_memory(None)
             if restarts > 12:
                 log("12번 넘게 꺼져서 그만둔다.")
