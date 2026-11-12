@@ -58,7 +58,9 @@ report("첫 150건 · EXAONE", sorted(HERE.glob("측정결과_*.xlsx")))
 report("첫 150건 · gemma3", sorted((HERE / "gemma3").glob("측정결과_*.xlsx")))
 report("추가 1,000건 · 두 모델", sorted((HERE / "big").glob("c*/측정결과_*.xlsx")))
 report("같은 1,150건 · EXAONE 2.4B", sorted((HERE / "small").glob("*/측정결과_*.xlsx")))
-for model in sorted(p for p in (HERE / "npu").glob("*") if p.is_dir()):   # run_models.py 결과(NPU 서버 모델별)
+for model in sorted(
+    p for p in (HERE / "npu").glob("*") if p.is_dir()
+):  # run_models.py 결과(NPU 서버 모델별)
     report(f"같은 1,150건 · NPU {model.name}", sorted(model.glob("*/측정결과_*.xlsx")))
 print("\n진행 기록:")
 status = HERE / "big" / "status.txt"
