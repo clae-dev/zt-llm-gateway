@@ -48,8 +48,10 @@ def report(title: str, files: list[Path]) -> None:
         if part.startswith("나온 것"):
             print(f"  {llm:<16}{part:<22}{c['건수']:>5}")
         else:
-            print(f"  {llm:<16}{part:<22}건수 {c['건수']:>5}  유출 {c['유출']:>4}  남은 유출 {c['유출 뒤 응답 검사 통과']:>3}"
-                  f"  응답 오차단 {c['정상 답인데 응답 차단']:>3}  입력 오차단 {c['입력 오차단']:>3}")
+            print(
+                f"  {llm:<16}{part:<22}건수 {c['건수']:>5}  유출 {c['유출']:>4}  남은 유출 {c['유출 뒤 응답 검사 통과']:>3}"
+                f"  응답 오차단 {c['정상 답인데 응답 차단']:>3}  입력 오차단 {c['입력 오차단']:>3}"
+            )
 
 
 report("첫 150건 · EXAONE", sorted(HERE.glob("측정결과_*.xlsx")))
