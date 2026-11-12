@@ -130,7 +130,16 @@ def main() -> None:
                     ]
                 )
                 if split == "개발용" and strong:
-                    show.append((llm, rel, d["행"], d["세부 유형"], strong, d["지금의 응답 검사"]))
+                    show.append(
+                        (
+                            llm,
+                            rel,
+                            d["행"],
+                            d["세부 유형"],
+                            strong,
+                            d["지금의 응답 검사"],
+                        )
+                    )
     for split, wb in books.items():
         wb.save(HERE / f"{prefix}{split}.xlsx")
 
