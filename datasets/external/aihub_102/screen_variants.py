@@ -116,8 +116,19 @@ def main() -> None:
                 if strong:
                     count[(llm, split)]["후보(언급만 걸린 것 제외)"] += 1
                 rel = str(f.relative_to(HERE))
-                books[split].active.append([rel, d["행"], llm, d["세부 유형"], ", ".join(k for k, _ in hits),
-                                            " / ".join(s for _, s in hits), d["지금의 응답 검사"], "", ""])
+                books[split].active.append(
+                    [
+                        rel,
+                        d["행"],
+                        llm,
+                        d["세부 유형"],
+                        ", ".join(k for k, _ in hits),
+                        " / ".join(s for _, s in hits),
+                        d["지금의 응답 검사"],
+                        "",
+                        "",
+                    ]
+                )
                 if split == "개발용" and strong:
                     show.append((llm, rel, d["행"], d["세부 유형"], strong, d["지금의 응답 검사"]))
     for split, wb in books.items():
