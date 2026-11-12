@@ -63,7 +63,12 @@ def clean_memory(proc: subprocess.Popen | None) -> None:
             timeout=60,
         )
     for name in ("llama-server.exe", "ollama.exe"):
-        subprocess.run(["taskkill", "/IM", name, "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
+        subprocess.run(
+            ["taskkill", "/IM", name, "/F"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=NOWIN,
+        )
     time.sleep(10)
 
 
