@@ -93,7 +93,9 @@ def main() -> None:
             if restarts > 12:
                 log("12번 넘게 꺼져서 그만둔다.")
                 break
-            proc = subprocess.Popen([sys.executable, str(HERE / "overnight.py")], creationflags=NOWIN)
+            proc = subprocess.Popen(
+                [sys.executable, str(HERE / "overnight.py")], creationflags=NOWIN
+            )
             started = time.time()
         elif time.time() - max(newest_change(), started) > STALL_S:
             restarts += 1
