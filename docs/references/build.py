@@ -117,8 +117,10 @@ def render_html() -> str:
         )
         parts.append("<table><colgroup><col class='a'><col></colgroup>")
         for title, url, memo in items:
-            parts.append(f"<tr><td><a href='{e(url, quote=True)}'>{e(title)}</a><span class='host'>{e(host(url))}</span></td>"
-                         f"<td class='m'>{e(memo)}</td></tr>")
+            parts.append(
+                f"<tr><td><a href='{e(url, quote=True)}'>{e(title)}</a><span class='host'>{e(host(url))}</span></td>"
+                f"<td class='m'>{e(memo)}</td></tr>"
+            )
         parts.append("</table>")
     parts.append("</body></html>")
     return "".join(parts)
