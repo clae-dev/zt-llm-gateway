@@ -98,7 +98,9 @@ def render_html() -> str:
         "<h2 style='margin-top:0'>자료를 모으며 알게 된 것</h2><div class='find'>",
     ]
     for i, (title, body) in enumerate(FINDINGS, 1):
-        parts.append(f"<div><b class='n'>{i}</b><p style='margin:0'><strong>{e(title)}</strong><span>{e(body)}</span></p></div>")
+        parts.append(
+            f"<div><b class='n'>{i}</b><p style='margin:0'><strong>{e(title)}</strong><span>{e(body)}</span></p></div>"
+        )
     parts.append("</div><h2>차례</h2><ul class='toc'>")
     for i, (name, _, items) in enumerate(SECTIONS, 1):
         parts.append(f"<li><span class='n'>{i:02d}</span>{e(name)}<span class='c'>{len(items)}건</span></li>")
