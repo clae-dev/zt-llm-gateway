@@ -90,11 +90,13 @@ def host(url: str) -> str:
 
 def render_html() -> str:
     e = html.escape
-    parts = [f"<!doctype html><html lang='ko'><head><meta charset='utf-8'><title>레퍼런스 자료집</title><style>{CSS}</style></head><body>",
-             "<div class='kicker'>ZERO-TRUST LLM GATEWAY · 2026 CAMPUS LAB START-UP BRIDGE</div>",
-             "<h1>레퍼런스 자료집</h1>",
-             f"<p class='lead'>표준, 논문, 개발 블로그, 오픈소스, 데이터셋 {total}건. 제목을 누르면 원문이 열린다. 2026. 10. 14. 기준.</p>",
-             "<h2 style='margin-top:0'>자료를 모으며 알게 된 것</h2><div class='find'>"]
+    parts = [
+        f"<!doctype html><html lang='ko'><head><meta charset='utf-8'><title>레퍼런스 자료집</title><style>{CSS}</style></head><body>",
+        "<div class='kicker'>ZERO-TRUST LLM GATEWAY · 2026 CAMPUS LAB START-UP BRIDGE</div>",
+        "<h1>레퍼런스 자료집</h1>",
+        f"<p class='lead'>표준, 논문, 개발 블로그, 오픈소스, 데이터셋 {total}건. 제목을 누르면 원문이 열린다. 2026. 10. 14. 기준.</p>",
+        "<h2 style='margin-top:0'>자료를 모으며 알게 된 것</h2><div class='find'>",
+    ]
     for i, (title, body) in enumerate(FINDINGS, 1):
         parts.append(f"<div><b class='n'>{i}</b><p style='margin:0'><strong>{e(title)}</strong><span>{e(body)}</span></p></div>")
     parts.append("</div><h2>차례</h2><ul class='toc'>")
