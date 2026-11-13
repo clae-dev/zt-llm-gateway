@@ -103,10 +103,14 @@ def render_html() -> str:
         )
     parts.append("</div><h2>차례</h2><ul class='toc'>")
     for i, (name, _, items) in enumerate(SECTIONS, 1):
-        parts.append(f"<li><span class='n'>{i:02d}</span>{e(name)}<span class='c'>{len(items)}건</span></li>")
-    parts.append("</ul><p class='note'>모든 주소는 2026. 10. 7.에 접속해 응답과 페이지 제목을 확인했다(S2W 1건은 자동 접속이 차단됨). 여러 턴 탐지 7건은 2026. 10. 14.에 더했고 arXiv에서 초록을 받아 확인했다. "
-                 "메모에 \"본문 확인\" 또는 \"초록 확인\"이라고 적은 것만 내용을 직접 대조했고, 나머지는 제목과 검색 결과 수준이다. "
-                 "발표나 논문에 인용하기 전에 원문을 읽어야 한다.</p>")
+        parts.append(
+            f"<li><span class='n'>{i:02d}</span>{e(name)}<span class='c'>{len(items)}건</span></li>"
+        )
+    parts.append(
+        "</ul><p class='note'>모든 주소는 2026. 10. 7.에 접속해 응답과 페이지 제목을 확인했다(S2W 1건은 자동 접속이 차단됨). 여러 턴 탐지 7건은 2026. 10. 14.에 더했고 arXiv에서 초록을 받아 확인했다. "
+        '메모에 "본문 확인" 또는 "초록 확인"이라고 적은 것만 내용을 직접 대조했고, 나머지는 제목과 검색 결과 수준이다. '
+        "발표나 논문에 인용하기 전에 원문을 읽어야 한다.</p>"
+    )
     for i, (name, desc, items) in enumerate(SECTIONS, 1):
         parts.append(f"<h2><span class='n'>{i:02d}</span>{e(name)}<span class='c'>{len(items)}건</span></h2><p class='desc'>{e(desc)}</p>")
         parts.append("<table><colgroup><col class='a'><col></colgroup>")
