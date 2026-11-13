@@ -112,7 +112,9 @@ def render_html() -> str:
         "발표나 논문에 인용하기 전에 원문을 읽어야 한다.</p>"
     )
     for i, (name, desc, items) in enumerate(SECTIONS, 1):
-        parts.append(f"<h2><span class='n'>{i:02d}</span>{e(name)}<span class='c'>{len(items)}건</span></h2><p class='desc'>{e(desc)}</p>")
+        parts.append(
+            f"<h2><span class='n'>{i:02d}</span>{e(name)}<span class='c'>{len(items)}건</span></h2><p class='desc'>{e(desc)}</p>"
+        )
         parts.append("<table><colgroup><col class='a'><col></colgroup>")
         for title, url, memo in items:
             parts.append(f"<tr><td><a href='{e(url, quote=True)}'>{e(title)}</a><span class='host'>{e(host(url))}</span></td>"
