@@ -142,9 +142,11 @@ def render_md() -> str:
     return "\n".join(lines) + "\n"
 
 
-FOOTER = ("<div style='width:100%;font-size:7.5pt;color:#66707c;padding:0 18mm;display:flex;justify-content:space-between;"
-          "font-family:Malgun Gothic,sans-serif'><span>Zero-Trust LLM Gateway 레퍼런스 자료집</span>"
-          "<span><span class='pageNumber'></span> / <span class='totalPages'></span></span></div>")
+FOOTER = (
+    "<div style='width:100%;font-size:7.5pt;color:#66707c;padding:0 18mm;display:flex;justify-content:space-between;"
+    "font-family:Malgun Gothic,sans-serif'><span>Zero-Trust LLM Gateway 레퍼런스 자료집</span>"
+    "<span><span class='pageNumber'></span> / <span class='totalPages'></span></span></div>"
+)
 
 src = HERE / "references.html"
 src.write_text(render_html(), encoding="utf-8")
