@@ -127,8 +127,14 @@ def render_html() -> str:
 
 
 def render_md() -> str:
-    lines = ["# 레퍼런스 자료집", "", f"Zero-Trust LLM Gateway · 2026. 10. 14. 기준 · {total}건", "",
-             "## 자료를 모으며 알게 된 것", ""]
+    lines = [
+        "# 레퍼런스 자료집",
+        "",
+        f"Zero-Trust LLM Gateway · 2026. 10. 14. 기준 · {total}건",
+        "",
+        "## 자료를 모으며 알게 된 것",
+        "",
+    ]
     lines += [f"{i}. **{t}** - {b}" for i, (t, b) in enumerate(FINDINGS, 1)]
     for i, (name, desc, items) in enumerate(SECTIONS, 1):
         lines += ["", f"## {i:02d}. {name}", "", desc, ""]
