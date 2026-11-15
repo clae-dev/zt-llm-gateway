@@ -159,8 +159,15 @@ with sync_playwright() as p:
     page = browser.new_page()
     page.goto(src.as_uri())
     page.evaluate("document.fonts.ready")
-    page.pdf(path=str(out), format="A4", print_background=True, prefer_css_page_size=True,
-             display_header_footer=True, header_template="<span></span>", footer_template=FOOTER)
+    page.pdf(
+        path=str(out),
+        format="A4",
+        print_background=True,
+        prefer_css_page_size=True,
+        display_header_footer=True,
+        header_template="<span></span>",
+        footer_template=FOOTER,
+    )
     browser.close()
 
 sys.stdout.reconfigure(encoding="utf-8")
