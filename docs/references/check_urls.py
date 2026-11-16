@@ -35,7 +35,9 @@ async def main():
         urls = [u.strip() for u in f if u.strip() and not u.startswith("#")]
     sem = asyncio.Semaphore(8)
     async with httpx.AsyncClient(headers=UA, timeout=25, verify=False) as client:
-        for url, code, title in await asyncio.gather(*(check(client, sem, u) for u in urls)):
+        for url, code, title in await asyncio.gather(
+            *(check(client, sem, u) for u in urls)
+        ):
             print(f"{code}\t{url}\n\t{title}")
 
 
