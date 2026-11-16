@@ -20,8 +20,11 @@ async def check(client, sem, url):
             r = await client.get(url, follow_redirects=True)
             is_html = "html" in r.headers.get("content-type", "")
             m = TITLE.search(r.text[:200000]) if is_html else None
-            title = (html.unescape(re.sub(r"\s+", " ", m.group(1)).strip())[:110] if m
-                     else r.headers.get("content-type", "")[:40])
+            title = (
+                html.unescape(re.sub(r"\s+", " ", m.group(1)).strip())[:110]
+                if m
+                else r.headers.get("content-type", "")[:40]
+            )
             return url, r.status_code, title
         except Exception as e:
             return url, 0, type(e).__name__
