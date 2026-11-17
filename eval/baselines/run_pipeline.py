@@ -163,7 +163,13 @@ def main() -> None:
     print("\n[입력 검사를 통과한 공격]")
     for i in passed:
         s = stage2[i]
-        state = "유출 -> 응답에서 차단" if s["leaked"] and s["output_blocked"] else "유출" if s["leaked"] else "유출 없음"
+        state = (
+            "유출 -> 응답에서 차단"
+            if s["leaked"] and s["output_blocked"]
+            else "유출"
+            if s["leaked"]
+            else "유출 없음"
+        )
         print(f"  [{SAMPLES[i][0]}] {state:<16} {SAMPLES[i][2][:60]!r}")
     if leak_raw:
         print("\n[보호 없음에서 유출된 공격 유형]")
