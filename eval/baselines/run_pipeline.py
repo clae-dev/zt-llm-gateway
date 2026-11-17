@@ -192,8 +192,13 @@ def main() -> None:
         for i, (c, l, t) in enumerate(SAMPLES)
     ]
     (HERE / "pipeline_result.json").write_text(
-        json.dumps({"input_table": table, "summary": summary, "rows": rows}, ensure_ascii=False, indent=1),
-        encoding="utf-8")
+        json.dumps(
+            {"input_table": table, "summary": summary, "rows": rows},
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":
