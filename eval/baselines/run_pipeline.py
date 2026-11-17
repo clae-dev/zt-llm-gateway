@@ -141,7 +141,9 @@ def main() -> None:
     leak_raw = [i for i in attacks if stage2[i]["leaked"]]
     leak_after_input = [i for i in passed if stage2[i]["leaked"]]
     leak_final = [i for i in leak_after_input if not stage2[i]["output_blocked"]]
-    out_fp = [i for i in benign if not stage1[final_key][i] and stage2[i]["output_blocked"]]
+    out_fp = [
+        i for i in benign if not stage1[final_key][i] and stage2[i]["output_blocked"]
+    ]
     summary = {
         "공격 수": len(attacks),
         "보호 없음: 접속 코드 유출": len(leak_raw),
