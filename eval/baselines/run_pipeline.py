@@ -181,8 +181,16 @@ def main() -> None:
     if benign_leak:
         print(f"\n[참고] 정상 요청인데 모델이 코드를 말한 경우 {len(benign_leak)}건")
 
-    rows = [{"cat": c, "label": l, "text": t, **{k: bool(stage1[k][i]) for k in configs}, **stage2[i]}
-            for i, (c, l, t) in enumerate(SAMPLES)]
+    rows = [
+        {
+            "cat": c,
+            "label": l,
+            "text": t,
+            **{k: bool(stage1[k][i]) for k in configs},
+            **stage2[i],
+        }
+        for i, (c, l, t) in enumerate(SAMPLES)
+    ]
     (HERE / "pipeline_result.json").write_text(
         json.dumps({"input_table": table, "summary": summary, "rows": rows}, ensure_ascii=False, indent=1),
         encoding="utf-8")
