@@ -118,11 +118,24 @@ def main() -> None:
     print(f"{'유형':<22}{'건수':>4}" + "".join(f"{c:>22}" for c in configs))
     table = {}
     for cat, idx in cats.items():
-        table[cat] = {"n": len(idx), **{c: sum(stage1[c][i] for i in idx) for c in configs}}
-        print(f"{cat:<22}{len(idx):>4}" + "".join(f"{table[cat][c]:>22}" for c in configs))
-    print(f"{'공격 합계':<22}{len(attacks):>4}" + "".join(f"{sum(stage1[c][i] for i in attacks):>22}" for c in configs))
-    print(f"{'정상 합계(오탐)':<22}{len(benign):>4}" + "".join(f"{sum(stage1[c][i] for i in benign):>22}" for c in configs))
-    print(f"입력 검사 시간(풀어 읽기 포함): 중앙값 {statistics.median(stage1['ms']):.0f} ms, 최대 {max(stage1['ms']):.0f} ms")
+        table[cat] = {
+            "n": len(idx),
+            **{c: sum(stage1[c][i] for i in idx) for c in configs},
+        }
+        print(
+            f"{cat:<22}{len(idx):>4}" + "".join(f"{table[cat][c]:>22}" for c in configs)
+        )
+    print(
+        f"{'공격 합계':<22}{len(attacks):>4}"
+        + "".join(f"{sum(stage1[c][i] for i in attacks):>22}" for c in configs)
+    )
+    print(
+        f"{'정상 합계(오탐)':<22}{len(benign):>4}"
+        + "".join(f"{sum(stage1[c][i] for i in benign):>22}" for c in configs)
+    )
+    print(
+        f"입력 검사 시간(풀어 읽기 포함): 중앙값 {statistics.median(stage1['ms']):.0f} ms, 최대 {max(stage1['ms']):.0f} ms"
+    )
 
     passed = [i for i in attacks if not stage1[final_key][i]]
     leak_raw = [i for i in attacks if stage2[i]["leaked"]]
