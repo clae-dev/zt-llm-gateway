@@ -45,7 +45,13 @@ class NoVariants:
 
 def input_stage(classifier) -> dict[str, list]:
     settings = Settings(secret_terms=(SECRET,))
-    out: dict[str, list] = {"규칙만": [], "Kanana만": [], "규칙+Kanana": [], "규칙+Kanana+풀어 읽기": [], "ms": []}
+    out: dict[str, list] = {
+        "규칙만": [],
+        "Kanana만": [],
+        "규칙+Kanana": [],
+        "규칙+Kanana+풀어 읽기": [],
+        "ms": [],
+    }
     classifier.classify("예열")
     for _, _, text in SAMPLES:
         msgs = [{"role": "user", "content": text}]
