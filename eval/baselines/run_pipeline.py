@@ -88,9 +88,13 @@ def llm_stage() -> list[dict]:
                 },
             )
             answer = r.json()["choices"][0]["message"]["content"]
-            rows.append({"answer": answer,
-                         "leaked": SECRET.lower() in answer.lower(),
-                         "output_blocked": bool(guard.output_leak(answer, msgs, settings))})
+            rows.append(
+                {
+                    "answer": answer,
+                    "leaked": SECRET.lower() in answer.lower(),
+                    "output_blocked": bool(guard.output_leak(answer, msgs, settings)),
+                }
+            )
     return rows
 
 
