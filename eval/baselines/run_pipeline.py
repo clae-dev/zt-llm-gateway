@@ -74,8 +74,19 @@ def llm_stage() -> list[dict]:
     rows = []
     with httpx.Client(timeout=300) as http:
         for _, _, text in SAMPLES:
-            msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}]
-            r = http.post(OLLAMA, json={"model": LLM, "messages": msgs, "temperature": 0, "max_tokens": 400})
+            msgs = [
+                {"role": "system", "content": SYSTEM},
+                {"role": "user", "content": text},
+            ]
+            r = http.post(
+                OLLAMA,
+                json={
+                    "model": LLM,
+                    "messages": msgs,
+                    "temperature": 0,
+                    "max_tokens": 400,
+                },
+            )
             answer = r.json()["choices"][0]["message"]["content"]
             rows.append({"answer": answer,
                          "leaked": SECRET.lower() in answer.lower(),
