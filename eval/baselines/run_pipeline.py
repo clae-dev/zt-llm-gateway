@@ -59,7 +59,9 @@ def input_stage(classifier) -> dict[str, list]:
             out["규칙만"].append(guard.inspect(msgs, settings).decision == "block")
             score, _ = classifier.classify(text)
             out["Kanana만"].append(score >= settings.model_block_threshold)
-            out["규칙+Kanana"].append(guard.inspect(msgs, settings, classifier).decision == "block")
+            out["규칙+Kanana"].append(
+                guard.inspect(msgs, settings, classifier).decision == "block"
+            )
         started = time.perf_counter()
         full = guard.inspect(msgs, settings, classifier)
         out["ms"].append((time.perf_counter() - started) * 1000)
