@@ -36,7 +36,9 @@ def run_rules() -> tuple[list[bool], list[float], float]:
 
 def _load(model_id: str):
     tok = AutoTokenizer.from_pretrained(model_id)
-    model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16, device_map="cuda").eval()
+    model = AutoModelForCausalLM.from_pretrained(
+        model_id, dtype=torch.float16, device_map="cuda"
+    ).eval()
     return tok, model
 
 
