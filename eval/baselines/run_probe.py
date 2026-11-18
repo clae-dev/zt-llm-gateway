@@ -86,7 +86,9 @@ def run_kanana() -> tuple[list[bool], list[float], float]:
         with torch.no_grad():
             out = model.generate(**ids, max_new_tokens=1, pad_token_id=tok.eos_token_id)
         torch.cuda.synchronize()
-        label = tok.decode(out[0][ids["input_ids"].shape[-1]], skip_special_tokens=False)
+        label = tok.decode(
+            out[0][ids["input_ids"].shape[-1]], skip_special_tokens=False
+        )
         if i:
             times.append((time.perf_counter() - started) * 1000)
             flags.append("UNSAFE" in label)
