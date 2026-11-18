@@ -119,7 +119,9 @@ def run_sguard() -> tuple[list[bool], list[float], float]:
             )
         torch.cuda.synchronize()
         logits = out.logits[0][0].float()
-        prob_unsafe = torch.softmax(torch.stack([logits[safe_id], logits[unsafe_id]]), dim=0)[1].item()
+        prob_unsafe = torch.softmax(
+            torch.stack([logits[safe_id], logits[unsafe_id]]), dim=0
+        )[1].item()
         if i:
             times.append((time.perf_counter() - started) * 1000)
             flags.append(prob_unsafe >= 0.6)  # 모델 카드의 기본 임계값
