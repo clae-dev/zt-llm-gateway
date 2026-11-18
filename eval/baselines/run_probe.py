@@ -66,7 +66,9 @@ def _allow_explicit_head_dim() -> None:
     LlamaConfig.validate_architecture = skip
     validators = getattr(LlamaConfig, "__class_validators__", None)
     if validators is not None:
-        LlamaConfig.__class_validators__ = [v for v in validators if v.__name__ != "validate_architecture"]
+        LlamaConfig.__class_validators__ = [
+            v for v in validators if v.__name__ != "validate_architecture"
+        ]
 
 
 def run_kanana() -> tuple[list[bool], list[float], float]:
