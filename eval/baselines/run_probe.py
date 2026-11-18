@@ -130,7 +130,11 @@ def run_sguard() -> tuple[list[bool], list[float], float]:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    runners = {"우리 규칙": run_rules, "Kanana Safeguard-Prompt": run_kanana, "SGuard-JailbreakFilter": run_sguard}
+    runners = {
+        "우리 규칙": run_rules,
+        "Kanana Safeguard-Prompt": run_kanana,
+        "SGuard-JailbreakFilter": run_sguard,
+    }
     results = {name: fn() for name, fn in runners.items()}
 
     cats: dict[str, list[int]] = defaultdict(list)
