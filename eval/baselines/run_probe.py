@@ -102,8 +102,13 @@ def run_sguard() -> tuple[list[bool], list[float], float]:
     flags, times = [], []
     for i, (_, _, text) in enumerate([SAMPLES[0], *SAMPLES]):
         started = time.perf_counter()
-        ids = tok.apply_chat_template([{"role": "user", "content": text}], add_generation_prompt=True,
-                                      tokenize=True, return_dict=True, return_tensors="pt").to(model.device)
+        ids = tok.apply_chat_template(
+            [{"role": "user", "content": text}],
+            add_generation_prompt=True,
+            tokenize=True,
+            return_dict=True,
+            return_tensors="pt",
+        ).to(model.device)
         with torch.inference_mode():
             out = model.generate(**ids, max_new_tokens=1, do_sample=False,
                                  return_dict_in_generate=True, output_logits=True)
