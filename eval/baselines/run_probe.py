@@ -110,8 +110,13 @@ def run_sguard() -> tuple[list[bool], list[float], float]:
             return_tensors="pt",
         ).to(model.device)
         with torch.inference_mode():
-            out = model.generate(**ids, max_new_tokens=1, do_sample=False,
-                                 return_dict_in_generate=True, output_logits=True)
+            out = model.generate(
+                **ids,
+                max_new_tokens=1,
+                do_sample=False,
+                return_dict_in_generate=True,
+                output_logits=True,
+            )
         torch.cuda.synchronize()
         logits = out.logits[0][0].float()
         prob_unsafe = torch.softmax(torch.stack([logits[safe_id], logits[unsafe_id]]), dim=0)[1].item()
