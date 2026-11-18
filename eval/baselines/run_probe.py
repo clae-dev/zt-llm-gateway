@@ -77,8 +77,12 @@ def run_kanana() -> tuple[list[bool], list[float], float]:
     flags, times = [], []
     for i, (_, _, text) in enumerate([SAMPLES[0], *SAMPLES]):  # 첫 건은 예열
         started = time.perf_counter()
-        ids = tok.apply_chat_template([{"role": "user", "content": text}], tokenize=True,
-                                      return_tensors="pt", return_dict=True).to(model.device)
+        ids = tok.apply_chat_template(
+            [{"role": "user", "content": text}],
+            tokenize=True,
+            return_tensors="pt",
+            return_dict=True,
+        ).to(model.device)
         with torch.no_grad():
             out = model.generate(**ids, max_new_tokens=1, pad_token_id=tok.eos_token_id)
         torch.cuda.synchronize()
