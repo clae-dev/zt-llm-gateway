@@ -183,8 +183,13 @@ def main() -> None:
             )
 
     (HERE / "probe_result.json").write_text(
-        json.dumps({"models": names, "by_category": table, "perf": perf, "rows": rows}, ensure_ascii=False, indent=1),
-        encoding="utf-8")
+        json.dumps(
+            {"models": names, "by_category": table, "perf": perf, "rows": rows},
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":
