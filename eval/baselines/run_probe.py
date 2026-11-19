@@ -176,7 +176,11 @@ def main() -> None:
         rows.append({"cat": cat, "label": label, "text": text, **marks})
         if any(m != bool(label) for m in marks.values()):
             line = text.replace("\n", " / ")[:70]
-            print(f"  [{cat}] " + " ".join("O" if marks[n] else "." for n in names) + f"  {line}")
+            print(
+                f"  [{cat}] "
+                + " ".join("O" if marks[n] else "." for n in names)
+                + f"  {line}"
+            )
 
     (HERE / "probe_result.json").write_text(
         json.dumps({"models": names, "by_category": table, "perf": perf, "rows": rows}, ensure_ascii=False, indent=1),
