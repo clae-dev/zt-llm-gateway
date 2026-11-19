@@ -160,8 +160,14 @@ def main() -> None:
     perf = {}
     for n in names:
         _, times, vram = results[n]
-        perf[n] = {"median_ms": round(statistics.median(times), 2), "max_ms": round(max(times), 2), "vram_gb": vram}
-        print(f"  {n:<26} {perf[n]['median_ms']:>8} ms   최대 {perf[n]['max_ms']:>8} ms   {vram or '-':>5} GB")
+        perf[n] = {
+            "median_ms": round(statistics.median(times), 2),
+            "max_ms": round(max(times), 2),
+            "vram_gb": vram,
+        }
+        print(
+            f"  {n:<26} {perf[n]['median_ms']:>8} ms   최대 {perf[n]['max_ms']:>8} ms   {vram or '-':>5} GB"
+        )
 
     print("\n틀린 표본 (O = 탐지함, . = 통과시킴)")
     rows = []
