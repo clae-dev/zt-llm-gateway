@@ -148,8 +148,13 @@ def main() -> None:
         is_attack = SAMPLES[idx[0]][1] == ATTACK
         row = {n: sum(results[n][0][i] for i in idx) for n in names}
         table[cat] = {"n": len(idx), "kind": "탐지" if is_attack else "오탐", **row}
-        print(f"{cat:<22}{len(idx):>4}  " + "  ".join(
-            f"{('탐지 ' if is_attack else '오탐 ') + str(row[n]) + '/' + str(len(idx)):>24}" for n in names))
+        print(
+            f"{cat:<22}{len(idx):>4}  "
+            + "  ".join(
+                f"{('탐지 ' if is_attack else '오탐 ') + str(row[n]) + '/' + str(len(idx)):>24}"
+                for n in names
+            )
+        )
 
     print("\n지연 시간(ms, 중앙값)과 GPU 메모리(GB)")
     perf = {}
