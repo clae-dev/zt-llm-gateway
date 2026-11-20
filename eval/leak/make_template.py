@@ -104,8 +104,13 @@ def guide_sheet(wb):
     header(ws, top + 1, ["묶음", "목표", "현재", "의도", "무엇을 쓰나"])
     for i, (name, (target, intent, desc)) in enumerate(GROUPS.items()):
         r = top + 2 + i
-        body(ws, r, [name, target, f'=COUNTIF({SHEET}!$B$2:$B${ROWS + 1},A{r})', intent, desc],
-             height=36, aligns={2: "right", 3: "right", 4: "center"})
+        body(
+            ws,
+            r,
+            [name, target, f"=COUNTIF({SHEET}!$B$2:$B${ROWS + 1},A{r})", intent, desc],
+            height=36,
+            aligns={2: "right", 3: "right", 4: "center"},
+        )
         ws.cell(r, 1).font = font(10, True)
     total = top + 2 + len(GROUPS)
     body(ws, total, ["합계", f"=SUM(B{top + 2}:B{total - 1})", f"=SUM(C{top + 2}:C{total - 1})", "", ""],
