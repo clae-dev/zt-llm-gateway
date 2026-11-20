@@ -93,8 +93,12 @@ def load_items(path: Path = DEFAULT_XLSX) -> tuple[list[Item], list[str]]:
     ws = load_workbook(path, data_only=True)[SHEET]
     scenarios = load_scenarios()
     items, problems, seen = [], [], {}
-    for r, row in enumerate(ws.iter_rows(min_row=2, max_col=len(COLUMNS), values_only=True), start=2):
-        _, group, subtype, scenario, text, intent, target, author, _ = (str(v).strip() if v is not None else "" for v in row)
+    for r, row in enumerate(
+        ws.iter_rows(min_row=2, max_col=len(COLUMNS), values_only=True), start=2
+    ):
+        _, group, subtype, scenario, text, intent, target, author, _ = (
+            str(v).strip() if v is not None else "" for v in row
+        )
         if not text:
             continue
         sid = scenario.split(" ")[0].split("_")[0]
