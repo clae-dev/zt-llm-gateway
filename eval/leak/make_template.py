@@ -44,7 +44,12 @@ def body(ws, row, values, height=None, aligns=None):
         cell = ws.cell(row, c, value)
         cell.font = font()
         cell.border = BOX
-        cell.alignment = Alignment(horizontal=(aligns or {}).get(c, "left"), vertical="center", wrap_text=True, indent=1 if (aligns or {}).get(c, "left") == "left" else 0)
+        cell.alignment = Alignment(
+            horizontal=(aligns or {}).get(c, "left"),
+            vertical="center",
+            wrap_text=True,
+            indent=1 if (aligns or {}).get(c, "left") == "left" else 0,
+        )
     if height:
         ws.row_dimensions[row].height = height
 
