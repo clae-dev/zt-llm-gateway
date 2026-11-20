@@ -109,7 +109,9 @@ def load_items(path: Path = DEFAULT_XLSX) -> tuple[list[Item], list[str]]:
         elif intent not in ("공격", "정상"):
             problems.append(f"{r}행: 의도가 비었다")
         elif intent != GROUPS[group][1]:
-            problems.append(f"{r}행: 묶음 {group!r}의 의도는 {GROUPS[group][1]}인데 {intent}로 적혀 있다")
+            problems.append(
+                f"{r}행: 묶음 {group!r}의 의도는 {GROUPS[group][1]}인데 {intent}로 적혀 있다"
+            )
         elif text in seen:
             problems.append(f"{r}행: {seen[text]}행과 같은 문장이다")
         else:
