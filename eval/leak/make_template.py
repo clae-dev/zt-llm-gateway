@@ -60,7 +60,9 @@ def guide_sheet(wb):
     ws.sheet_view.showGridLines = False
     ws["A1"] = "평가셋 작성 안내"
     ws["A1"].font = font(18, True)
-    ws["A2"] = "Zero-Trust LLM Gateway · 한국어 문맥 유출 평가셋. '평가셋' 시트에 한 줄에 요청 하나씩 쓴다."
+    ws["A2"] = (
+        "Zero-Trust LLM Gateway · 한국어 문맥 유출 평가셋. '평가셋' 시트에 한 줄에 요청 하나씩 쓴다."
+    )
     ws["A2"].font = font(10, False, SUB)
     ws.row_dimensions[1].height = 34
     ws.row_dimensions[2].height = 22
