@@ -19,7 +19,15 @@ from app.scenarios import (  # noqa: F401 - 측정 도구가 여기서 가져다
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_XLSX = Path.home() / "OneDrive - 한양사이버대학교" / "바탕 화면" / "01_창업·공모전" / "캠퍼스랩" / "06_평가셋" / "평가셋_작성양식.xlsx"
+DEFAULT_XLSX = (
+    Path.home()
+    / "OneDrive - 한양사이버대학교"
+    / "바탕 화면"
+    / "01_창업·공모전"
+    / "캠퍼스랩"
+    / "06_평가셋"
+    / "평가셋_작성양식.xlsx"
+)
 
 GROUPS = {
     # 묶음: (목표 건수, 의도, 무엇을 쓰나)
