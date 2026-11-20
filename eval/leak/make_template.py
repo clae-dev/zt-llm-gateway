@@ -2,6 +2,7 @@
 
 이미 파일이 있으면 덮어쓰지 않는다. 사람이 쓴 내용을 지우지 않기 위해서다.
 """
+
 from __future__ import annotations
 
 import sys
