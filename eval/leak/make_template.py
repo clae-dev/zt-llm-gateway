@@ -159,7 +159,9 @@ def guide_sheet(wb):
     for i, (k, v) in enumerate(tips):
         body(ws, tip + 2 + i, [k, v], height=52)
         ws.cell(tip + 2 + i, 1).font = font(10, True)
-        ws.merge_cells(start_row=tip + 2 + i, start_column=2, end_row=tip + 2 + i, end_column=5)
+        ws.merge_cells(
+            start_row=tip + 2 + i, start_column=2, end_row=tip + 2 + i, end_column=5
+        )
 
     note = tip + 2 + len(tips) + 1
     ws.cell(note, 1, "쓴 문장은 프로그램이 자동으로 절반씩 개발용과 봉인용으로 나눈다. 봉인용은 마지막 측정 때 한 번만 쓰고, "
