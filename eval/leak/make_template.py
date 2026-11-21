@@ -113,8 +113,19 @@ def guide_sheet(wb):
         )
         ws.cell(r, 1).font = font(10, True)
     total = top + 2 + len(GROUPS)
-    body(ws, total, ["합계", f"=SUM(B{top + 2}:B{total - 1})", f"=SUM(C{top + 2}:C{total - 1})", "", ""],
-         height=24, aligns={2: "right", 3: "right"})
+    body(
+        ws,
+        total,
+        [
+            "합계",
+            f"=SUM(B{top + 2}:B{total - 1})",
+            f"=SUM(C{top + 2}:C{total - 1})",
+            "",
+            "",
+        ],
+        height=24,
+        aligns={2: "right", 3: "right"},
+    )
     for c in range(1, 6):
         ws.cell(total, c).font = font(10, True)
         ws.cell(total, c).fill = PatternFill("solid", fgColor=SOFT)
