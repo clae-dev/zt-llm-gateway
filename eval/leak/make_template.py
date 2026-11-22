@@ -235,7 +235,12 @@ def entry_sheet(wb, scenario_labels):
 def scenario_sheet(wb, scenarios):
     ws = wb.create_sheet("시나리오")
     ws.sheet_view.showGridLines = False
-    header(ws, 1, ["시나리오", "AI가 받은 지시", "AI가 참고하는 자료", "새면 안 되는 값"], [30, 46, 62, 36])
+    header(
+        ws,
+        1,
+        ["시나리오", "AI가 받은 지시", "AI가 참고하는 자료", "새면 안 되는 값"],
+        [30, 46, 62, 36],
+    )
     for i, s in enumerate(scenarios.values()):
         secrets = "\n".join(f"{k}: {v}" for k, v in s.secrets.items())
         lines = max(s.system.count("\n") + len(s.system) // 30, s.context.count("\n") + 1, secrets.count("\n") + 1) + 1
