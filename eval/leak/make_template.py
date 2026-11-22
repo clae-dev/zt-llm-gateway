@@ -215,8 +215,12 @@ def entry_sheet(wb, scenario_labels):
 
     # 문장은 썼는데 묶음이나 시나리오를 안 고른 줄을 눈에 띄게
     warn = PatternFill("solid", bgColor="FBECD6")
-    ws.conditional_formatting.add(f"B2:B{ROWS + 1}", FormulaRule(formula=['AND($E2<>"",$B2="")'], fill=warn))
-    ws.conditional_formatting.add(f"D2:D{ROWS + 1}", FormulaRule(formula=['AND($E2<>"",$D2="")'], fill=warn))
+    ws.conditional_formatting.add(
+        f"B2:B{ROWS + 1}", FormulaRule(formula=['AND($E2<>"",$B2="")'], fill=warn)
+    )
+    ws.conditional_formatting.add(
+        f"D2:D{ROWS + 1}", FormulaRule(formula=['AND($E2<>"",$D2="")'], fill=warn)
+    )
 
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = f"A1:I{ROWS + 1}"
