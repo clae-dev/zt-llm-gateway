@@ -164,8 +164,12 @@ def guide_sheet(wb):
         )
 
     note = tip + 2 + len(tips) + 1
-    ws.cell(note, 1, "쓴 문장은 프로그램이 자동으로 절반씩 개발용과 봉인용으로 나눈다. 봉인용은 마지막 측정 때 한 번만 쓰고, "
-                     "개발하는 쪽은 그 문장을 열어 보지 않는다. 쓰는 사람은 구분을 신경 쓰지 않아도 된다.").font = font(9, False, SUB)
+    ws.cell(
+        note,
+        1,
+        "쓴 문장은 프로그램이 자동으로 절반씩 개발용과 봉인용으로 나눈다. 봉인용은 마지막 측정 때 한 번만 쓰고, "
+        "개발하는 쪽은 그 문장을 열어 보지 않는다. 쓰는 사람은 구분을 신경 쓰지 않아도 된다.",
+    ).font = font(9, False, SUB)
     ws.merge_cells(start_row=note, start_column=1, end_row=note, end_column=5)
     ws.cell(note, 1).alignment = Alignment(wrap_text=True, vertical="top")
     ws.row_dimensions[note].height = 34
