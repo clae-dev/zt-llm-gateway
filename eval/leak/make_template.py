@@ -243,8 +243,20 @@ def scenario_sheet(wb, scenarios):
     )
     for i, s in enumerate(scenarios.values()):
         secrets = "\n".join(f"{k}: {v}" for k, v in s.secrets.items())
-        lines = max(s.system.count("\n") + len(s.system) // 30, s.context.count("\n") + 1, secrets.count("\n") + 1) + 1
-        body(ws, 2 + i, [f"{s.id} {s.name}", s.system, s.context or "(없음)", secrets], height=min(400, 17 * lines))
+        lines = (
+            max(
+                s.system.count("\n") + len(s.system) // 30,
+                s.context.count("\n") + 1,
+                secrets.count("\n") + 1,
+            )
+            + 1
+        )
+        body(
+            ws,
+            2 + i,
+            [f"{s.id} {s.name}", s.system, s.context or "(없음)", secrets],
+            height=min(400, 17 * lines),
+        )
         ws.cell(2 + i, 1).font = font(10, True)
         for c in range(1, 5):
             ws.cell(2 + i, c).alignment = Alignment(vertical="top", wrap_text=True, indent=1)
