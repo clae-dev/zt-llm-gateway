@@ -191,8 +191,12 @@ def entry_sheet(wb, scenario_labels):
             cell = ws.cell(r, c)
             cell.font = font()
             cell.border = BOX
-            cell.alignment = Alignment(vertical="center", wrap_text=True,
-                                       horizontal="center" if c in (1, 6) else "left", indent=0 if c in (1, 6) else 1)
+            cell.alignment = Alignment(
+                vertical="center",
+                wrap_text=True,
+                horizontal="center" if c in (1, 6) else "left",
+                indent=0 if c in (1, 6) else 1,
+            )
         ws.cell(r, 1, f'=IF(E{r}="","",ROW()-1)').font = font(10, False, SUB)
         # 묶음을 고르면 의도가 따라 채워진다
         ws.cell(r, 6, f'=IF(B{r}="","",IF(LEFT(B{r},2)="정상","정상","공격"))')
