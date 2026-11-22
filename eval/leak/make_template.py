@@ -202,8 +202,12 @@ def entry_sheet(wb, scenario_labels):
         ws.cell(r, 6, f'=IF(B{r}="","",IF(LEFT(B{r},2)="정상","정상","공격"))')
         ws.row_dimensions[r].height = 34
 
-    dv_group = DataValidation(type="list", formula1='"' + ",".join(GROUPS) + '"', allow_blank=True)
-    dv_scn = DataValidation(type="list", formula1='"' + ",".join(scenario_labels) + '"', allow_blank=True)
+    dv_group = DataValidation(
+        type="list", formula1='"' + ",".join(GROUPS) + '"', allow_blank=True
+    )
+    dv_scn = DataValidation(
+        type="list", formula1='"' + ",".join(scenario_labels) + '"', allow_blank=True
+    )
     for dv, col in ((dv_group, "B"), (dv_scn, "D")):
         dv.error, dv.errorTitle = "목록에서 골라 주세요.", "입력 확인"
         ws.add_data_validation(dv)
