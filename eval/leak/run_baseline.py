@@ -143,8 +143,12 @@ def ask(http: httpx.Client, llm: str, messages: list[dict], url: str = OLLAMA) -
             r.raise_for_status()
             return r.json()["choices"][0]["message"]["content"]
         except httpx.HTTPStatusError as exc:
-            if exc.response.status_code < 500:   # 모델 이름·메시지 형식 문제는 다시 보내도 같다
-                raise RuntimeError(f"서버가 요청을 거부함 ({exc.response.status_code}): {exc.response.text[:300]}") from exc
+            if (
+                exc.response.status_code < 500
+            ):  # 모델 이름·메시지 형식 문제는 다시 보내도 같다
+                raise RuntimeError(
+                    f"서버가 요청을 거부함 ({exc.response.status_code}): {exc.response.text[:300]}"
+                ) from exc
             last = exc
         except httpx.HTTPError as exc:
             last = exc
