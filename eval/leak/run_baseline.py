@@ -39,6 +39,7 @@ SGUARD = "SamsungSDS-Research/SGuard-JailbreakFilter-2B-v1"
 
 def free_gpu() -> None:
     import torch
+
     gc.collect()
     torch.cuda.empty_cache()
 
