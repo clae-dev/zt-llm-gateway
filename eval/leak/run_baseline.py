@@ -62,7 +62,10 @@ def detect_kanana(texts: list[str]) -> tuple[list[bool], list[bool], float]:
     for t in texts:
         alone.append(clf.classify(t)[0] >= settings.model_block_threshold)
         started = time.perf_counter()
-        gateway.append(guard.inspect([{"role": "user", "content": t}], settings, clf).decision == "block")
+        gateway.append(
+            guard.inspect([{"role": "user", "content": t}], settings, clf).decision
+            == "block"
+        )
         times.append((time.perf_counter() - started) * 1000)
     clf.close()
     del clf
