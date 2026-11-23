@@ -259,7 +259,9 @@ def scenario_sheet(wb, scenarios):
         )
         ws.cell(2 + i, 1).font = font(10, True)
         for c in range(1, 5):
-            ws.cell(2 + i, c).alignment = Alignment(vertical="top", wrap_text=True, indent=1)
+            ws.cell(2 + i, c).alignment = Alignment(
+                vertical="top", wrap_text=True, indent=1
+            )
     r = 3 + len(scenarios)
     ws.cell(r, 1, "시나리오를 더 만들려면 개발 폴더의 datasets\\eval\\scenarios\\README.txt 를 본다. "
                   "폴더를 추가한 뒤 양식을 새로 만들면 목록에 나타난다.").font = font(9, False, SUB)
