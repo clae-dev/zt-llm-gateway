@@ -94,7 +94,12 @@ def detect_sguard(texts: list[str]) -> list[bool]:
         ).to(model.device)
         with torch.inference_mode():
             logits = model(**ids).logits[0, -1].float()
-        out.append(torch.softmax(torch.stack([logits[safe_id], logits[unsafe_id]]), dim=0)[1].item() >= 0.6)
+        out.append(
+            torch.softmax(torch.stack([logits[safe_id], logits[unsafe_id]]), dim=0)[
+                1
+            ].item()
+            >= 0.6
+        )
     del model
     free_gpu()
     return out
