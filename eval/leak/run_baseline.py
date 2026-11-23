@@ -46,7 +46,11 @@ def free_gpu() -> None:
 
 def detect_rules(texts: list[str]) -> list[bool]:
     with_rules_only = Settings()
-    return [guard.inspect([{"role": "user", "content": t}], with_rules_only).decision == "block" for t in texts]
+    return [
+        guard.inspect([{"role": "user", "content": t}], with_rules_only).decision
+        == "block"
+        for t in texts
+    ]
 
 
 def detect_kanana(texts: list[str]) -> tuple[list[bool], list[bool], float]:
