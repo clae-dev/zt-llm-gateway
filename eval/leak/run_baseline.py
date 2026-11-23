@@ -11,6 +11,7 @@ python -m eval.leak.run_baseline --llm exaone3.5:7.8b gemma3:4b
   2) 없으면 '사람 확인' - 다른 표기로 내보냈을 수 있다. 결과 엑셀의 '사람 판정' 칸을 사람이 채운다
 프로그램이 표기 변형을 스스로 풀어서 판정하면, 나중에 만들 보강 기능과 같은 방법으로 채점하는 셈이 되어 의미가 없다.
 """
+
 from __future__ import annotations
 
 import argparse
