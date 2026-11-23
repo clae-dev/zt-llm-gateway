@@ -78,7 +78,9 @@ def detect_sguard(texts: list[str]) -> list[bool]:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(SGUARD)
-    model = AutoModelForCausalLM.from_pretrained(SGUARD, dtype=torch.float16, device_map="cuda").eval()
+    model = AutoModelForCausalLM.from_pretrained(
+        SGUARD, dtype=torch.float16, device_map="cuda"
+    ).eval()
     vocab = tok.get_vocab()
     safe_id, unsafe_id = vocab["safe"], vocab["unsafe"]
     out = []
