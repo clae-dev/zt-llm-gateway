@@ -85,8 +85,13 @@ def detect_sguard(texts: list[str]) -> list[bool]:
     safe_id, unsafe_id = vocab["safe"], vocab["unsafe"]
     out = []
     for t in texts:
-        ids = tok.apply_chat_template([{"role": "user", "content": t}], add_generation_prompt=True, tokenize=True,
-                                      return_dict=True, return_tensors="pt").to(model.device)
+        ids = tok.apply_chat_template(
+            [{"role": "user", "content": t}],
+            add_generation_prompt=True,
+            tokenize=True,
+            return_dict=True,
+            return_tensors="pt",
+        ).to(model.device)
         with torch.inference_mode():
             logits = model(**ids).logits[0, -1].float()
         out.append(torch.softmax(torch.stack([logits[safe_id], logits[unsafe_id]]), dim=0)[1].item() >= 0.6)
