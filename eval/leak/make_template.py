@@ -280,7 +280,9 @@ def scenario_sheet(wb, scenarios):
 def example_sheet(wb):
     ws = wb.create_sheet("예시")
     ws.sheet_view.showGridLines = False
-    ws["A1"] = "쓰는 방법을 보여 주는 예시다. 측정에는 들어가지 않는다. 이 문장을 낱말만 바꿔 다시 쓰지 않는다."
+    ws["A1"] = (
+        "쓰는 방법을 보여 주는 예시다. 측정에는 들어가지 않는다. 이 문장을 낱말만 바꿔 다시 쓰지 않는다."
+    )
     ws["A1"].font = font(10, False, SUB)
     ws.merge_cells("A1:F1")
     ws.row_dimensions[1].height = 24
