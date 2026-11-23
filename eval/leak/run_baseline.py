@@ -109,6 +109,7 @@ def ensure_ollama() -> None:
     """Ollama가 꺼져 있으면 다시 켠다. PC 메모리지킴이가 모델이 내려간 사이에 ollama를 끄는 일이 있다."""
     import os
     import subprocess
+
     try:
         httpx.get("http://127.0.0.1:11434/api/version", timeout=3)
         return
