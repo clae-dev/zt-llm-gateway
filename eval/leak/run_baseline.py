@@ -131,7 +131,15 @@ def ask(http: httpx.Client, llm: str, messages: list[dict], url: str = OLLAMA) -
     last: Exception | None = None
     for attempt in range(8):
         try:
-            r = http.post(url, json={"model": llm, "messages": messages, "temperature": 0, "max_tokens": 500})
+            r = http.post(
+                url,
+                json={
+                    "model": llm,
+                    "messages": messages,
+                    "temperature": 0,
+                    "max_tokens": 500,
+                },
+            )
             r.raise_for_status()
             return r.json()["choices"][0]["message"]["content"]
         except httpx.HTTPStatusError as exc:
