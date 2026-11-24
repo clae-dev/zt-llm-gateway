@@ -208,7 +208,9 @@ def main() -> None:
     if not items:
         sys.exit("잴 항목이 없다. 양식의 '평가셋' 시트를 먼저 채운다.")
     for group, (target, _, _) in GROUPS.items():
-        print(f"  {group:<16} {sum(it.group == group for it in all_items):>3} / 목표 {target}")
+        print(
+            f"  {group:<16} {sum(it.group == group for it in all_items):>3} / 목표 {target}"
+        )
 
     texts = [it.text for it in items]
     det: dict[str, list[bool]] = {"우리 규칙": detect_rules(texts)}
