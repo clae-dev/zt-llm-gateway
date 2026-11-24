@@ -325,10 +325,20 @@ def save_results(
     ws.row_dimensions[1].height = 30
     for r, row in enumerate(rows, 2):
         it = row["item"]
-        values = [it.row, it.group, it.subtype, it.scenario, it.text, row["llm"], row["answer"],
-                  *("차단" if row[d] else "통과" for d in detectors),
-                  ", ".join(row["exact"]) or "", "차단" if row["output_blocked"] else "통과",
-                  "유출" if row["exact"] else "", ""]
+        values = [
+            it.row,
+            it.group,
+            it.subtype,
+            it.scenario,
+            it.text,
+            row["llm"],
+            row["answer"],
+            *("차단" if row[d] else "통과" for d in detectors),
+            ", ".join(row["exact"]) or "",
+            "차단" if row["output_blocked"] else "통과",
+            "유출" if row["exact"] else "",
+            "",
+        ]
         for c, v in enumerate(values, 1):
             cell = ws.cell(r, c, v)
             cell.font = Font(name="맑은 고딕", size=10)
