@@ -266,7 +266,9 @@ def main() -> None:
     )
     for llm in args.llm:
         print(f"  LLM: {llm}")
-        print(f"  {'묶음':<18}{'건수':>5}{'보호 없음':>10}{'입력 통과 뒤':>12}{'응답 검사 뒤':>12}")
+        print(
+            f"  {'묶음':<18}{'건수':>5}{'보호 없음':>10}{'입력 통과 뒤':>12}{'응답 검사 뒤':>12}"
+        )
         for group in GROUPS:
             sub = [r for r in rows if r["llm"] == llm and r["item"].group == group]
             if not sub:
