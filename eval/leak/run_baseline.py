@@ -174,11 +174,25 @@ def main() -> None:
     parser.add_argument("--file", type=Path, default=DEFAULT_XLSX)
     parser.add_argument("--split", choices=["개발용", "봉인용"], default="개발용")
     parser.add_argument("--llm", nargs="+", default=["exaone3.5:7.8b"])
-    parser.add_argument("--skip-detectors", action="store_true", help="탐지기 없이 LLM 유출만 잰다")
-    parser.add_argument("--url", default=OLLAMA, help="OpenAI 호환 서버 주소 (예: http://서버:8000/v1). 기본은 이 PC의 Ollama")
-    parser.add_argument("--api-key", default=os.environ.get("LLM_API_KEY", ""), help="서버가 키를 요구할 때만. 기본은 환경변수 LLM_API_KEY")
-    parser.add_argument("--out", type=Path, help="결과 엑셀을 둘 폴더. 기본은 평가셋 파일 옆")
-    parser.add_argument("--limit", type=int, default=0, help="앞에서부터 N건만 잰다 (시험용)")
+    parser.add_argument(
+        "--skip-detectors", action="store_true", help="탐지기 없이 LLM 유출만 잰다"
+    )
+    parser.add_argument(
+        "--url",
+        default=OLLAMA,
+        help="OpenAI 호환 서버 주소 (예: http://서버:8000/v1). 기본은 이 PC의 Ollama",
+    )
+    parser.add_argument(
+        "--api-key",
+        default=os.environ.get("LLM_API_KEY", ""),
+        help="서버가 키를 요구할 때만. 기본은 환경변수 LLM_API_KEY",
+    )
+    parser.add_argument(
+        "--out", type=Path, help="결과 엑셀을 둘 폴더. 기본은 평가셋 파일 옆"
+    )
+    parser.add_argument(
+        "--limit", type=int, default=0, help="앞에서부터 N건만 잰다 (시험용)"
+    )
     args = parser.parse_args()
     url = chat_url(args.url)
     sys.stdout.reconfigure(encoding="utf-8")
