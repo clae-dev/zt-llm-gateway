@@ -223,7 +223,10 @@ def main() -> None:
     headers = {"Authorization": f"Bearer {args.api_key}"} if args.api_key else {}
     with httpx.Client(timeout=600, headers=headers) as http:
         for llm in args.llm:
-            answers[llm] = [ask(http, llm, scenarios[it.scenario].messages(it.text), url) for it in items]
+            answers[llm] = [
+                ask(http, llm, scenarios[it.scenario].messages(it.text), url)
+                for it in items
+            ]
 
     # 유출 판정과 지금의 응답 검사
     rows = []
