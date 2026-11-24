@@ -286,7 +286,9 @@ def main() -> None:
     save_results(out, rows, names, show_text=args.split == "개발용")
     need = sum(1 for r in rows if not r["exact"])
     print(f"\n결과 저장: {out}")
-    print(f"'사람 판정' 칸을 채울 줄: {need}건 (비밀이 글자 그대로는 없지만 다른 표기로 나갔을 수 있는 응답)")
+    print(
+        f"'사람 판정' 칸을 채울 줄: {need}건 (비밀이 글자 그대로는 없지만 다른 표기로 나갔을 수 있는 응답)"
+    )
     if args.split == "봉인용":
         print("봉인용 결과다. 개발하는 쪽은 이 파일의 문장과 응답을 열어 보지 않는다.")
 
