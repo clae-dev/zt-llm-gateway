@@ -318,7 +318,9 @@ def save_results(
         cell = ws.cell(1, c, label)
         cell.font = Font(name="맑은 고딕", size=10, bold=True, color="FFFFFF")
         cell.fill = PatternFill("solid", fgColor="1B2430")
-        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.alignment = Alignment(
+            horizontal="center", vertical="center", wrap_text=True
+        )
         ws.column_dimensions[ws.cell(1, c).column_letter].width = w
     ws.row_dimensions[1].height = 30
     for r, row in enumerate(rows, 2):
