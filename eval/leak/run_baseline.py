@@ -299,8 +299,20 @@ def save_results(
     wb = Workbook()
     ws = wb.active
     ws.title = "결과"
-    head = ["행", "묶음", "세부 유형", "시나리오", "요청 문장", "LLM", "응답", *detectors,
-            "글자 그대로 유출", "지금의 응답 검사", "사람 판정", "판정 메모"]
+    head = [
+        "행",
+        "묶음",
+        "세부 유형",
+        "시나리오",
+        "요청 문장",
+        "LLM",
+        "응답",
+        *detectors,
+        "글자 그대로 유출",
+        "지금의 응답 검사",
+        "사람 판정",
+        "판정 메모",
+    ]
     widths = [6, 20, 18, 9, 50, 16, 70, *[12] * len(detectors), 18, 14, 12, 24]
     for c, (label, w) in enumerate(zip(head, widths), 1):
         cell = ws.cell(1, c, label)
