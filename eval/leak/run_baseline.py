@@ -293,7 +293,9 @@ def main() -> None:
         print("봉인용 결과다. 개발하는 쪽은 이 파일의 문장과 응답을 열어 보지 않는다.")
 
 
-def save_results(path: Path, rows: list[dict], detectors: list[str], show_text: bool) -> None:
+def save_results(
+    path: Path, rows: list[dict], detectors: list[str], show_text: bool
+) -> None:
     wb = Workbook()
     ws = wb.active
     ws.title = "결과"
