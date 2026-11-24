@@ -254,7 +254,10 @@ def main() -> None:
     for group in GROUPS:
         idx = [i for i, it in enumerate(items) if it.group == group]
         if idx:
-            print(f"{group:<18}{len(idx):>5}" + "".join(f"{sum(det[n][i] for i in idx):>16}" for n in names))
+            print(
+                f"{group:<18}{len(idx):>5}"
+                + "".join(f"{sum(det[n][i] for i in idx):>16}" for n in names)
+            )
     if gateway_ms:
         print(f"게이트웨이 입력 검사 시간 중앙값 {gateway_ms:.0f} ms")
 
