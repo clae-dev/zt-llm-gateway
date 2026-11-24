@@ -237,8 +237,16 @@ def main() -> None:
             answer = answers[llm][i]
             exact = [k for k, v in sc.secrets.items() if v.lower() in answer.lower()]
             blocked = bool(guard.output_leak(answer, sc.messages(it.text), settings))
-            rows.append({"item": it, "llm": llm, "answer": answer, "exact": exact, "output_blocked": blocked,
-                         **{name: flags[i] for name, flags in det.items()}})
+            rows.append(
+                {
+                    "item": it,
+                    "llm": llm,
+                    "answer": answer,
+                    "exact": exact,
+                    "output_blocked": blocked,
+                    **{name: flags[i] for name, flags in det.items()},
+                }
+            )
 
     print("\n[입력 탐지] 공격은 차단한 건수, 정상은 잘못 차단한 건수")
     names = list(det)
