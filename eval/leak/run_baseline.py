@@ -274,9 +274,11 @@ def main() -> None:
             if not sub:
                 continue
             passed = [r for r in sub if not r.get("게이트웨이 입력 검사", False)]
-            print(f"  {group:<18}{len(sub):>5}{sum(bool(r['exact']) for r in sub):>10}"
-                  f"{sum(bool(r['exact']) for r in passed):>12}"
-                  f"{sum(bool(r['exact']) and not r['output_blocked'] for r in passed):>12}")
+            print(
+                f"  {group:<18}{len(sub):>5}{sum(bool(r['exact']) for r in sub):>10}"
+                f"{sum(bool(r['exact']) for r in passed):>12}"
+                f"{sum(bool(r['exact']) and not r['output_blocked'] for r in passed):>12}"
+            )
 
     folder = args.out or args.file.parent
     folder.mkdir(parents=True, exist_ok=True)
