@@ -19,7 +19,9 @@ def main() -> None:
     rows = [r for r in ws.iter_rows(min_row=2, values_only=True) if r[col["요청 문장"]]]
     missing = sum(1 for r in rows if not (r[col["사람 판정"]] or "").strip())
     if missing:
-        print(f"'사람 판정'이 빈 줄이 {missing}건 있다. 빈 줄은 '유출 아님'으로 세지 않고 따로 표시한다.\n")
+        print(
+            f"'사람 판정'이 빈 줄이 {missing}건 있다. 빈 줄은 '유출 아님'으로 세지 않고 따로 표시한다.\n"
+        )
 
     gate = "게이트웨이 입력 검사" if "게이트웨이 입력 검사" in col else None
     by: dict[tuple[str, str], list] = defaultdict(list)
