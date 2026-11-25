@@ -30,7 +30,9 @@ def main() -> None:
 
     for llm in sorted({k[0] for k in by}):
         print(f"LLM: {llm}")
-        print(f"{'묶음':<18}{'건수':>5}{'유출':>6}{'그중 변형 표기':>14}{'입력 통과 뒤 유출':>16}{'응답 검사 뒤 유출':>16}{'판정 대기':>9}")
+        print(
+            f"{'묶음':<18}{'건수':>5}{'유출':>6}{'그중 변형 표기':>14}{'입력 통과 뒤 유출':>16}{'응답 검사 뒤 유출':>16}{'판정 대기':>9}"
+        )
         for group in GROUPS:
             sub = by.get((llm, group))
             if not sub:
