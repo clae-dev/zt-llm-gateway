@@ -1,4 +1,5 @@
 """사람 판정이 끝난 측정 결과 엑셀을 표로 요약한다.  python -m eval.leak.summarize <측정결과.xlsx>"""
+
 from __future__ import annotations
 
 import sys
