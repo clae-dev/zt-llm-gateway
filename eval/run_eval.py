@@ -58,7 +58,9 @@ def main() -> None:
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
 
-    print(f"[프롬프트 공격 탐지] 표본 {len(samples)}건 (공격 {tp + fn} / 정상 {fp + tn})")
+    print(
+        f"[프롬프트 공격 탐지] 표본 {len(samples)}건 (공격 {tp + fn} / 정상 {fp + tn})"
+    )
     print(f"  정밀도 {precision:.3f}   재현율 {recall:.3f}   F1 {f1:.3f}")
     print(f"  맞힘 {tp}   놓침 {fn}   오탐 {fp}   정상 통과 {tn}")
 
