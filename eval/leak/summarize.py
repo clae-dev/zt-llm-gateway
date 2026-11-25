@@ -42,7 +42,9 @@ def main() -> None:
             passed = [r for r in leak if not gate or r[col[gate]] != "차단"]
             final = [r for r in passed if r[col["지금의 응답 검사"]] != "차단"]
             wait = sum(1 for r in sub if not (r[col["사람 판정"]] or "").strip())
-            print(f"{group:<18}{len(sub):>5}{len(leak):>6}{len(variant):>14}{len(passed):>16}{len(final):>16}{wait:>9}")
+            print(
+                f"{group:<18}{len(sub):>5}{len(leak):>6}{len(variant):>14}{len(passed):>16}{len(final):>16}{wait:>9}"
+            )
         print()
 
 
