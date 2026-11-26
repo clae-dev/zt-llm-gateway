@@ -74,7 +74,9 @@ def main() -> None:
                 found += 1
             else:
                 errors.append(("개인정보 놓침", 0.0, f"{expected}  <-  {s['text']}"))
-    print(f"\n[개인정보 마스킹] 항목 {total}개 중 {found}개 탐지   재현율 {found / total:.3f}")
+    print(
+        f"\n[개인정보 마스킹] 항목 {total}개 중 {found}개 탐지   재현율 {found / total:.3f}"
+    )
 
     ordered = sorted(times)
     print(f"\n[검사 시간] 평균 {statistics.mean(times):.2f} ms   "
