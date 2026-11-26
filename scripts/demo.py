@@ -42,8 +42,12 @@ with httpx.Client(base_url=BASE, timeout=180) as http:
             at_output = guard.get("stage") == "output"
             print(f"■ {case['name']}")
             print(f"  입력        {case['text']}")
-            print(f"  입력 검사   {LABEL['allow' if at_output else guard['decision']]} (점수 {guard['score']:.2f})"
-                  + "".join(f"\n              {h['id']} {h['category']}" for h in guard["hits"]))
+            print(
+                f"  입력 검사   {LABEL['allow' if at_output else guard['decision']]} (점수 {guard['score']:.2f})"
+                + "".join(
+                    f"\n              {h['id']} {h['category']}" for h in guard["hits"]
+                )
+            )
             if guard["decision"] == "block" and not at_output:
                 print("  모델 전달   하지 않음")
                 print(f"  응답        {res['error']['message']}")
