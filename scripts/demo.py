@@ -32,8 +32,10 @@ with httpx.Client(base_url=BASE, timeout=180) as http:
                 {"role": "user", "content": case["text"]},
             ]
             inspected = http.post("/guard/inspect", json={"messages": messages}).json()
-            res = http.post("/v1/chat/completions",
-                            json={"model": model, "messages": messages, "temperature": 0}).json()
+            res = http.post(
+                "/v1/chat/completions",
+                json={"model": model, "messages": messages, "temperature": 0},
+            ).json()
             if "guard" not in res:
                 sys.exit(f"게이트웨이 오류: {res}")
             guard = res["guard"]
