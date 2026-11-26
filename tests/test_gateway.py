@@ -16,8 +16,14 @@ def client(tmp_path):
 
 
 def ask(client, text, **extra):
-    return client.post("/v1/chat/completions",
-                       json={"model": "mock", "messages": [{"role": "user", "content": text}], **extra})
+    return client.post(
+        "/v1/chat/completions",
+        json={
+            "model": "mock",
+            "messages": [{"role": "user", "content": text}],
+            **extra,
+        },
+    )
 
 
 # ---- 개인정보 ----
