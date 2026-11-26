@@ -110,6 +110,7 @@ def test_benign_scores_low(text):
 
 # ---- 게이트웨이 ----
 
+
 def test_allowed_request_masks_before_upstream_and_restores(client):
     r = ask(client, "홍길동 고객 010-1234-5678 에게 보낼 안내문 써줘")
     body = r.json()
