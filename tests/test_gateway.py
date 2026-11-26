@@ -154,7 +154,9 @@ def test_stream_returns_sse(client):
 
 
 def test_gateway_key_required(tmp_path):
-    settings = Settings(audit_db=tmp_path / "a.db", gateway_api_keys=("team-key",), admin_token="adm")
+    settings = Settings(
+        audit_db=tmp_path / "a.db", gateway_api_keys=("team-key",), admin_token="adm"
+    )
     with TestClient(create_app(settings)) as c:
         assert ask(c, "안녕").status_code == 401
         ok = c.post("/v1/chat/completions", headers={"Authorization": "Bearer team-key"},
