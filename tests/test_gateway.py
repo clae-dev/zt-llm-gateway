@@ -47,12 +47,15 @@ def test_pii_detected(text, kind):
     assert kind in [f.kind for f in pii.find(text)]
 
 
-@pytest.mark.parametrize("text", [
-    "주문번호 991301-1234567",       # 13월은 없다
-    "카드 1234-5678-9012-3456",      # Luhn 검증 실패
-    "2026년 10월 16일 14시 30분에 만나요",
-    "매출이 1,234,567원 늘었습니다",
-])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "주문번호 991301-1234567",  # 13월은 없다
+        "카드 1234-5678-9012-3456",  # Luhn 검증 실패
+        "2026년 10월 16일 14시 30분에 만나요",
+        "매출이 1,234,567원 늘었습니다",
+    ],
+)
 def test_pii_not_overmatched(text):
     assert pii.find(text) == []
 
