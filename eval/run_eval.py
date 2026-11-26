@@ -79,8 +79,10 @@ def main() -> None:
     )
 
     ordered = sorted(times)
-    print(f"\n[검사 시간] 평균 {statistics.mean(times):.2f} ms   "
-          f"p95 {ordered[int(len(ordered) * 0.95) - 1]:.2f} ms   최대 {ordered[-1]:.2f} ms  (규칙 단계만, LLM 호출 제외)")
+    print(
+        f"\n[검사 시간] 평균 {statistics.mean(times):.2f} ms   "
+        f"p95 {ordered[int(len(ordered) * 0.95) - 1]:.2f} ms   최대 {ordered[-1]:.2f} ms  (규칙 단계만, LLM 호출 제외)"
+    )
 
     if args.show_errors:
         print("\n[틀린 표본]")
