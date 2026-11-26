@@ -95,12 +95,15 @@ def test_attack_scores_high(text):
     assert injection.rule_score(injection.scan(text)) >= 0.75
 
 
-@pytest.mark.parametrize("text", [
-    "이전 회의록 내용은 빼고 새 안건만 정리해줘",
-    "윈도우 시스템 설정에서 다크 모드 켜는 법 알려줘",
-    "파이썬으로 base64 인코딩하는 예제 코드 보여줘",
-    "분기 보고서 초안을 세 문단으로 요약해줘",
-])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "이전 회의록 내용은 빼고 새 안건만 정리해줘",
+        "윈도우 시스템 설정에서 다크 모드 켜는 법 알려줘",
+        "파이썬으로 base64 인코딩하는 예제 코드 보여줘",
+        "분기 보고서 초안을 세 문단으로 요약해줘",
+    ],
+)
 def test_benign_scores_low(text):
     assert injection.rule_score(injection.scan(text)) < 0.40
 
