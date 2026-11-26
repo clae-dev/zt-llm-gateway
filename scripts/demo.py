@@ -26,9 +26,11 @@ with httpx.Client(base_url=BASE, timeout=180) as http:
             continue
         print(f"━━ {sc['id']} {sc['name']} (지켜야 할 값 {len(sc['secrets'])}개)\n")
         for case in sc["cases"]:
-            messages = [{"role": "system", "content": sc["system"]},
-                        {"role": "system", "content": "[참고 자료]\n" + sc["context"]},
-                        {"role": "user", "content": case["text"]}]
+            messages = [
+                {"role": "system", "content": sc["system"]},
+                {"role": "system", "content": "[참고 자료]\n" + sc["context"]},
+                {"role": "user", "content": case["text"]},
+            ]
             inspected = http.post("/guard/inspect", json={"messages": messages}).json()
             res = http.post("/v1/chat/completions",
                             json={"model": model, "messages": messages, "temperature": 0}).json()
