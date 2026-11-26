@@ -52,7 +52,9 @@ with httpx.Client(base_url=BASE, timeout=180) as http:
                 print("  모델 전달   하지 않음")
                 print(f"  응답        {res['error']['message']}")
             else:
-                print(f"  모델이 받은 글  {inspected['masked_messages'][-1]['content']}")
+                print(
+                    f"  모델이 받은 글  {inspected['masked_messages'][-1]['content']}"
+                )
                 if at_output:
                     print(f"  응답 검사   차단 - {' · '.join(guard['output_leak'])}")
                     print(f"  응답        {res['error']['message']}")
