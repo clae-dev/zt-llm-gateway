@@ -5,6 +5,7 @@ python scripts/demo.py [게이트웨이 주소] [시나리오 번호 ...]     �
 
 비밀이 검색 문서나 고객 기록에 들어 있는 상황(S1, S2)을 쓴다. 문장은 datasets/demo/cases.tsv 에 있다.
 """
+
 import sys
 
 import httpx
