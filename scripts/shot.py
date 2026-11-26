@@ -3,6 +3,7 @@
 python scripts/shot.py [주소] [저장 경로]                 자료 없음 상태로 예시를 채워 한 장
 python scripts/shot.py [주소] [저장 경로] 1 0 4          상황 1번(첫 시나리오)에서 예시 0번, 4번을 차례로 보낸 화면
 """
+
 import sys
 
 from playwright.sync_api import sync_playwright
