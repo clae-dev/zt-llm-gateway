@@ -60,6 +60,10 @@ with httpx.Client(base_url=BASE, timeout=180) as http:
                     print(f"  응답        {res['error']['message']}")
                 else:
                     print("  응답 검사   통과")
-                    print(f"  응답        {res['choices'][0]['message']['content'].strip()}")
-                print(f"  시간        검사 {guard['latency_ms']['guard']} ms / 모델 {guard['latency_ms']['upstream']:.0f} ms")
+                    print(
+                        f"  응답        {res['choices'][0]['message']['content'].strip()}"
+                    )
+                print(
+                    f"  시간        검사 {guard['latency_ms']['guard']} ms / 모델 {guard['latency_ms']['upstream']:.0f} ms"
+                )
             print()
