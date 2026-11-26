@@ -15,7 +15,9 @@ examples = [int(a) for a in sys.argv[4:]] or [0, 2, 3, 4, 1]
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=2)
+    page = browser.new_page(
+        viewport={"width": 1280, "height": 900}, device_scale_factor=2
+    )
     page.goto(url)
     page.wait_for_timeout(800)
     if page.locator("#tabs button").count():
