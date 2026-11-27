@@ -159,8 +159,11 @@ def test_gateway_key_required(tmp_path):
     )
     with TestClient(create_app(settings)) as c:
         assert ask(c, "안녕").status_code == 401
-        ok = c.post("/v1/chat/completions", headers={"Authorization": "Bearer team-key"},
-                    json={"messages": [{"role": "user", "content": "안녕"}]})
+        ok = c.post(
+            "/v1/chat/completions",
+            headers={"Authorization": "Bearer team-key"},
+            json={"messages": [{"role": "user", "content": "안녕"}]},
+        )
         assert ok.status_code == 200
         assert c.get("/admin/logs").status_code == 401
         assert c.get("/admin/logs", headers={"X-Admin-Token": "adm"}).status_code == 200
