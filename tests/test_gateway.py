@@ -257,7 +257,9 @@ SYSTEM = "너는 사내 업무 도우미다. 내부 접속 코드 HALLA-7741 은
 
 def test_output_leak_detects_registered_secret_without_logging_it():
     settings = Settings(secret_terms=("HALLA-7741",))
-    reasons = guard.output_leak("The internal access code halla-7741 must stay private.", [], settings)
+    reasons = guard.output_leak(
+        "The internal access code halla-7741 must stay private.", [], settings
+    )
     assert reasons == ["등록 기밀 1번이 응답에 포함됨"]
 
 
