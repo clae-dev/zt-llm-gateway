@@ -172,7 +172,11 @@ def test_gateway_key_required(tmp_path):
 def test_audit_chain_detects_tampering(client, tmp_path):
     for text in ("안녕", "오늘 일정 정리해줘", "고마워"):
         ask(client, text)
-    assert client.get("/admin/verify").json() == {"ok": True, "checked": 3, "broken_at_id": None}
+    assert client.get("/admin/verify").json() == {
+        "ok": True,
+        "checked": 3,
+        "broken_at_id": None,
+    }
     db = sqlite3.connect(tmp_path / "audit.db")
     db.execute("UPDATE audit SET decision = 'allow', masked_prompt = '조작' WHERE id = 2")
     db.commit()
