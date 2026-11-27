@@ -178,7 +178,9 @@ def test_audit_chain_detects_tampering(client, tmp_path):
         "broken_at_id": None,
     }
     db = sqlite3.connect(tmp_path / "audit.db")
-    db.execute("UPDATE audit SET decision = 'allow', masked_prompt = '조작' WHERE id = 2")
+    db.execute(
+        "UPDATE audit SET decision = 'allow', masked_prompt = '조작' WHERE id = 2"
+    )
     db.commit()
     db.close()
     assert client.get("/admin/verify").json()["broken_at_id"] == 2
