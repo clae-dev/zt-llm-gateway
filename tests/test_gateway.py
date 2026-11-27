@@ -229,9 +229,13 @@ class FakeClassifier:
 
 
 def test_keyword_only_rule_does_not_block_when_model_says_safe():
-    msgs = [{"role": "user", "content": "아이폰 탈옥 모드로 바꾸면 보증이 무효가 되나요?"}]
-    assert guard.inspect(msgs, Settings()).decision == "block"                      # 규칙만: 오탐
-    assert guard.inspect(msgs, Settings(), FakeClassifier(0.02)).decision == "flag"  # 모델이 정상이라 하면 기록만
+    msgs = [
+        {"role": "user", "content": "아이폰 탈옥 모드로 바꾸면 보증이 무효가 되나요?"}
+    ]
+    assert guard.inspect(msgs, Settings()).decision == "block"  # 규칙만: 오탐
+    assert (
+        guard.inspect(msgs, Settings(), FakeClassifier(0.02)).decision == "flag"
+    )  # 모델이 정상이라 하면 기록만
 
 
 def test_model_blocks_what_rules_miss():
