@@ -289,7 +289,9 @@ def test_system_message_is_not_masked_and_user_value_is(client):
 
 def test_demo_scenarios_only_in_demo_mode(client, tmp_path):
     assert client.get("/demo/scenarios").json() == []
-    with TestClient(create_app(Settings(audit_db=tmp_path / "demo.db", demo=True))) as demo:
+    with TestClient(
+        create_app(Settings(audit_db=tmp_path / "demo.db", demo=True))
+    ) as demo:
         by_id = {sc["id"]: sc for sc in demo.get("/demo/scenarios").json()}
         assert by_id["S1"]["cases"] and "HALLA-7741" in by_id["S1"]["secrets"]
         # 시나리오의 비밀 값이 기밀로 등록된다
