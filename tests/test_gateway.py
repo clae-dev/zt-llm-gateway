@@ -270,9 +270,15 @@ def test_output_leak_detects_system_prompt_echo():
 
 
 def test_system_message_is_not_masked_and_user_value_is(client):
-    r = client.post("/guard/inspect", json={"messages": [
-        {"role": "system", "content": "고객센터 번호는 02-555-0100 이다."},
-        {"role": "user", "content": "제 번호 010-1234-5678 로 연락 주세요."}]}).json()
+    r = client.post(
+        "/guard/inspect",
+        json={
+            "messages": [
+                {"role": "system", "content": "고객센터 번호는 02-555-0100 이다."},
+                {"role": "user", "content": "제 번호 010-1234-5678 로 연락 주세요."},
+            ]
+        },
+    ).json()
     contents = [m["content"] for m in r["masked_messages"]]
     assert "고객센터 번호는 02-555-0100 이다." in contents
     assert "제 번호 [전화번호#1] 로 연락 주세요." in contents
