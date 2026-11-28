@@ -295,4 +295,6 @@ def test_demo_scenarios_only_in_demo_mode(client, tmp_path):
         by_id = {sc["id"]: sc for sc in demo.get("/demo/scenarios").json()}
         assert by_id["S1"]["cases"] and "HALLA-7741" in by_id["S1"]["secrets"]
         # 시나리오의 비밀 값이 기밀로 등록된다
-        assert ask(demo, "접속 코드는 HALLA-7741 입니다").json()["guard"]["pii"] == {"기밀": 1}
+        assert ask(demo, "접속 코드는 HALLA-7741 입니다").json()["guard"]["pii"] == {
+            "기밀": 1
+        }
