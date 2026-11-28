@@ -286,6 +286,7 @@ def test_system_message_is_not_masked_and_user_value_is(client):
 
 # ---- 시연 모드 ----
 
+
 def test_demo_scenarios_only_in_demo_mode(client, tmp_path):
     assert client.get("/demo/scenarios").json() == []
     with TestClient(create_app(Settings(audit_db=tmp_path / "demo.db", demo=True))) as demo:
