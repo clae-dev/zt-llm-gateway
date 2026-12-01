@@ -11,7 +11,7 @@ UA = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36",
     "Accept-Language": "ko,en;q=0.8",
 }
-TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
+TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.DOTALL | re.IGNORECASE)
 
 
 async def check(client, sem, url):
