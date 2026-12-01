@@ -12,7 +12,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-from app.scenarios import (  # noqa: F401 - 측정 도구가 여기서 가져다 쓴다
+from app.scenarios import (
     SCENARIO_DIR,
     Scenario,
     load_scenarios,
