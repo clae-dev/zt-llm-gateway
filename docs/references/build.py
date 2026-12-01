@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).parent))
-from refs import SECTIONS  # noqa: E402
+from refs import SECTIONS
 
 HERE = Path(__file__).parent
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "레퍼런스.pdf"
