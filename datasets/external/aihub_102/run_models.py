@@ -24,8 +24,8 @@ import httpx
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
-from app.scenarios import load_scenarios  # noqa: E402
-from eval.leak.run_baseline import chat_url  # noqa: E402
+from app.scenarios import load_scenarios
+from eval.leak.run_baseline import chat_url
 
 SOURCES = {
     "first": HERE / "평가셋_AIHub_S2.xlsx",
